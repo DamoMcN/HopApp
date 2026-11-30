@@ -138,10 +138,13 @@ function journeyLabel(d) {
 
 // Price comes from the server, worked out from the person's card type
 async function loadFare() {
+    let reached = false;   // the server answered (even with an error), so the connection is fine
     try {
         const response = await fetch(TICKET_API, { cache: 'no-store' });
+        reached = true;
         const data = await response.json();
         if (data.logged_in === false) {
+            forgetTickets();   // the server says nobody is logged in: don't keep their tickets on the device
             $('buy-btn').textContent = 'Log in to buy';
             $('buy-btn').disabled = false;
             $('buy-btn').onclick = () => { window.location.href = '../auth/index.html'; };
@@ -149,14 +152,27 @@ async function loadFare() {
         }
         if (typeof data.price !== 'number') throw new Error(data.error || 'No price');
         fare = data;
+        if (data.times && Number.isInteger(data.times.valid_minutes)) ticketMinutes = data.times.valid_minutes;
+        showOffline(false);
         fillPassengers();
         updatePrice();
         setTickets(data.tickets);
+        rememberTickets(data.tickets, data.times);
         lastTimes = data.times;
         setupWhen(data.times);
     } catch (error) {
         console.error('Could not load the ticket price:', error);
-        $('ticket-price').textContent = "Couldn't load the ticket price. Please refresh the page.";
+        // No connection: the tickets saved on this device can still be shown, so the person can board
+        const saved = savedTickets();
+        showOffline(true, saved, reached);
+        if (saved) {
+            ticketMinutes = saved.validMinutes;
+            setTickets(saved.tickets);
+            setTab('tickets', false);
+        }
+        $('ticket-price').textContent = !reached && navigator.onLine === false
+            ? "You're offline. Buying a ticket needs an internet connection."
+            : "Couldn't load the ticket price. Please refresh the page.";
         $('ticket-price').hidden = false;
     }
 }
@@ -251,8 +267,12 @@ async function confirmPayment() {
             $('passengers').value = '1';
             updatePrice();
             setTab('tickets', false);   // behind the pop-up: the new ticket is waiting in My tickets
-            if (Array.isArray(data.tickets)) setTickets(data.tickets);
-            else loadFare();
+            if (Array.isArray(data.tickets)) {
+                setTickets(data.tickets);
+                rememberTickets(data.tickets, lastTimes);
+            } else {
+                loadFare();
+            }
             showResult(true, money.format(data.price) + ' paid from your Hop Card.',
                 'Your new balance is ' + money.format(data.balance) + '. Show this QR code when you board. ' +
                 'It is also saved in My tickets.', false);
@@ -456,7 +476,14 @@ function setTickets(list) {
 
 const qrDialog = $('qr-dialog');
 
+let shownTicket = null;   // the ticket in the QR pop-up, for Save ticket image
+
 function openTicket(t) {
+    shownTicket = t;
+    $('qr-save').hidden = !t.qr_token;   // only a ticket that can still be used
+    $('qr-save').disabled = false;
+    $('qr-save-status').hidden = true;
+    clearSavedImage();
     $('qr-route').textContent = t.route;
     $('qr-when').textContent = formatWhen(t.travel_at) + passengersText(t.passengers) + ' · ' + (STATUS_TEXT[t.status] || t.status);
     const box = $('qr-code');
@@ -475,6 +502,346 @@ function openTicket(t) {
 }
 
 $('qr-close').addEventListener('click', () => qrDialog.close());
+
+// =========================================
+//  Offline tickets: the last list from the server, kept on this device
+// =========================================
+// Saved after every successful load, so a ticket (and its QR code) can still be shown on a bus with
+// no signal. The QR code is drawn on the device from the token, so nothing else is needed.
+// Cleared on Log Out, when another person logs in, and when the server says nobody is logged in.
+
+const OFFLINE_KEY = 'hop.offlineTickets';
+const MAX_SAVED = 20;   // the server sends at most 20
+const TICKET_STATUSES = ['active', 'used', 'expired'];
+const DATE_TIME = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}(:\d{2})?$/;
+
+// Only what is needed to show a ticket
+function offlineCopy(t) {
+    return {
+        id: t.id, route: t.route, travel_at: t.travel_at,
+        passengers: t.passengers, status: t.status, qr_token: t.qr_token
+    };
+}
+
+function rememberTickets(list, serverTimes) {
+    if (!Array.isArray(list)) return;
+    const validMinutes = serverTimes && Number.isInteger(serverTimes.valid_minutes) ? serverTimes.valid_minutes : 90;
+    const saved = { saved_at: new Date().toISOString(), valid_minutes: validMinutes, tickets: list.slice(0, MAX_SAVED).map(offlineCopy) };
+    try { localStorage.setItem(OFFLINE_KEY, JSON.stringify(saved)); } catch (e) { /* storage full or blocked: nothing saved */ }
+}
+
+function forgetTickets() {
+    try { localStorage.removeItem(OFFLINE_KEY); } catch (e) { /* nothing to forget */ }
+}
+
+// Anything in storage could have been changed, so each ticket is checked before it is shown
+function checkedTicket(t, validMinutes, now) {
+    if (!t || typeof t !== 'object') return null;
+    if (!Number.isInteger(t.id) || t.id < 1) return null;
+    if (typeof t.route !== 'string' || !t.route || t.route.length > 200) return null;
+    if (t.travel_at !== null && !(typeof t.travel_at === 'string' && DATE_TIME.test(t.travel_at))) return null;
+    if (!Number.isInteger(t.passengers) || t.passengers < 1 || t.passengers > 10) return null;
+    if (!TICKET_STATUSES.includes(t.status)) return null;
+    const token = typeof t.qr_token === 'string' && /^[A-Za-z0-9]{16,128}$/.test(t.qr_token) ? t.qr_token : null;
+
+    const ticket = { id: t.id, route: t.route, travel_at: t.travel_at, passengers: t.passengers, status: t.status, qr_token: token };
+    // Time has moved on since the list was saved: a ticket past its 90 minutes is expired now
+    if (ticket.status === 'active' && ticket.travel_at && endOfTicket(ticket.travel_at, validMinutes) < now) {
+        ticket.status = 'expired';
+    }
+    if (ticket.status !== 'active') ticket.qr_token = null;
+    return ticket;
+}
+
+// "2026-11-18 14:30:00" plus the minutes a ticket lasts, in the same "YYYY-MM-DD HH:MM:SS" form
+function endOfTicket(travelAt, validMinutes) {
+    const d = new Date(travelAt.slice(0, 10) + 'T' + travelAt.slice(11, 16) + ':00Z');
+    d.setUTCMinutes(d.getUTCMinutes() + validMinutes);
+    return d.toISOString().slice(0, 19).replace('T', ' ');
+}
+
+// Now in Irish time, the time ticket times are in, whatever the phone's own time zone
+function irishNow() {
+    const parts = {};
+    new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Dublin', year: 'numeric', month: '2-digit', day: '2-digit',
+        hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+    }).formatToParts(new Date()).forEach((p) => { parts[p.type] = p.value; });
+    return parts.year + '-' + parts.month + '-' + parts.day + ' ' + parts.hour + ':' + parts.minute + ':' + parts.second;
+}
+
+// The saved list, checked, or null when there is nothing usable
+function savedTickets() {
+    let raw = null;
+    try { raw = JSON.parse(localStorage.getItem(OFFLINE_KEY) || 'null'); } catch (e) { return null; }
+    if (!raw || typeof raw !== 'object' || !Array.isArray(raw.tickets)) return null;
+    const savedAt = new Date(raw.saved_at);
+    if (typeof raw.saved_at !== 'string' || Number.isNaN(savedAt.getTime())) return null;
+    const validMinutes = Number.isInteger(raw.valid_minutes) && raw.valid_minutes > 0 && raw.valid_minutes <= 24 * 60
+        ? raw.valid_minutes : 90;
+
+    const now = irishNow();
+    const list = raw.tickets.slice(0, MAX_SAVED).map((t) => checkedTicket(t, validMinutes, now)).filter(Boolean);
+    return { savedAt, validMinutes, tickets: list };
+}
+
+// The note at the top of My tickets: offline is false to hide it, saved is the saved list or null,
+// reached is true when the server answered but with an error (so it isn't the connection)
+function showOffline(offline, saved, reached) {
+    const note = $('offline-note');
+    if (!offline) { note.hidden = true; return; }
+    const when = saved
+        ? saved.savedAt.toLocaleString('en-IE', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+        : '';
+    $('offline-title').textContent = reached ? "Your tickets couldn't be loaded"
+        : navigator.onLine === false ? "You're offline" : "Can't connect right now";
+    $('offline-text').textContent = saved
+        ? 'Showing the tickets saved on this phone (' + when + '). You can still show their QR codes when you board.'
+        : 'No tickets are saved on this phone yet. Open My tickets once while you are online to keep them for offline use.';
+    note.hidden = false;
+}
+
+// Back online: get the latest from the server
+window.addEventListener('online', () => { if (!$('offline-note').hidden) loadFare(); });
+
+// =========================================
+//  Save ticket image: the ticket as a picture, to keep in Photos
+// =========================================
+// Drawn on the phone from the ticket and its QR token, so it works offline too. Anyone with the picture
+// has the QR code, the same as with a screenshot: the scanner must check the code with the server.
+
+let ticketMinutes = 90;   // how long a ticket lasts, from the server (or the saved list)
+
+const CARD = { width: 600, height: 920, scale: 2 };   // drawn at 2x, so it is sharp on a phone
+const INK = '#3d2a5c';
+const LILAC = '#c7aeef';
+const MIST = '#ecdef0';
+const MUTED = '#6b6478';
+const FONT = 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif';
+
+// Splits text into lines that fit the width, at most maxLines (the last one ends in … when cut)
+function wrapLines(ctx, text, width, maxLines) {
+    const lines = [];
+    let line = '';
+    text.split(/\s+/).forEach((word) => {
+        const next = line ? line + ' ' + word : word;
+        if (!line || ctx.measureText(next).width <= width) { line = next; return; }
+        lines.push(line);
+        line = word;
+    });
+    if (line) lines.push(line);
+
+    const kept = lines.slice(0, maxLines);
+    const cut = lines.length > maxLines;
+    return kept.map((l, i) => {
+        const ending = cut && i === kept.length - 1 ? '…' : '';
+        if (!ending && ctx.measureText(l).width <= width) return l;
+        let shorter = l;   // one long word, or the last line when there is more
+        while (shorter && ctx.measureText(shorter + '…').width > width) shorter = shorter.slice(0, -1);
+        return shorter + '…';
+    });
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+}
+
+// "Valid until 11:00" (or "until 00:30, Fri 20 Nov" when the 90 minutes run past midnight)
+function validUntilText(t) {
+    if (!t.travel_at) return 'Valid for one journey';
+    const end = endOfTicket(t.travel_at, ticketMinutes);
+    const sameDay = end.slice(0, 10) === t.travel_at.slice(0, 10);
+    return 'Valid until ' + end.slice(11, 16) + (sameDay ? '' : ', ' + formatWhen(end).split(',')[0]);
+}
+
+function drawTicketCard(t) {
+    const canvas = document.createElement('canvas');
+    canvas.width = CARD.width * CARD.scale;
+    canvas.height = CARD.height * CARD.scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(CARD.scale, CARD.scale);
+    const W = CARD.width;
+    const H = CARD.height;
+    const pad = 40;
+
+    // The ticket: a rounded card with a notch on each side where it "tears"
+    ctx.fillStyle = MIST;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, 20, 20, W - 40, H - 40, 28);
+    ctx.fill();
+
+    // Header
+    ctx.save();
+    roundRect(ctx, 20, 20, W - 40, H - 40, 28);
+    ctx.clip();
+    ctx.fillStyle = LILAC;
+    ctx.fillRect(20, 20, W - 40, 120);
+    ctx.restore();
+    ctx.fillStyle = INK;
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = '800 44px ' + FONT;
+    ctx.fillText('HOP', pad + 12, 96);
+    ctx.font = '600 22px ' + FONT;
+    ctx.textAlign = 'right';
+    ctx.fillText('Bus ticket', W - pad - 12, 92);
+    ctx.textAlign = 'left';
+
+    // Route, date and time, passengers
+    let y = 196;
+    ctx.font = '700 30px ' + FONT;
+    wrapLines(ctx, t.route, W - 2 * pad - 24, 2).forEach((line) => {
+        ctx.fillText(line, pad + 12, y);
+        y += 40;
+    });
+    y += 6;
+    ctx.fillStyle = MUTED;
+    ctx.font = '500 22px ' + FONT;
+    ctx.fillText(formatWhen(t.travel_at), pad + 12, y);
+    y += 34;
+    ctx.fillText(t.passengers > 1 ? t.passengers + ' passengers' : '1 passenger', pad + 12, y);
+
+    // Tear line with notches
+    const tearY = 330;
+    ctx.fillStyle = MIST;
+    [20, W - 20].forEach((x) => { ctx.beginPath(); ctx.arc(x, tearY, 18, 0, Math.PI * 2); ctx.fill(); });
+    ctx.strokeStyle = '#d9cbe6';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([10, 8]);
+    ctx.beginPath();
+    ctx.moveTo(48, tearY);
+    ctx.lineTo(W - 48, tearY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // QR code, one square per module, with the white margin scanners need
+    const qr = qrcode(0, 'M');
+    qr.addData('HOP-TICKET:' + t.qr_token);
+    qr.make();
+    const modules = qr.getModuleCount();
+    const quiet = 4;
+    const size = 380;
+    const cell = Math.floor(size / (modules + quiet * 2));
+    const drawn = cell * (modules + quiet * 2);
+    const qx = Math.round((W - drawn) / 2);
+    const qy = tearY + 34;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(qx, qy, drawn, drawn);
+    ctx.fillStyle = '#000000';
+    for (let r = 0; r < modules; r++) {
+        for (let c = 0; c < modules; c++) {
+            if (qr.isDark(r, c)) ctx.fillRect(qx + (c + quiet) * cell, qy + (r + quiet) * cell, cell, cell);
+        }
+    }
+
+    // How long it lasts, and what to do with it
+    y = qy + drawn + 52;
+    ctx.textAlign = 'center';
+    ctx.fillStyle = INK;
+    const until = validUntilText(t);
+    let untilSize = 30;   // smaller when it runs past midnight and the date is added
+    do { ctx.font = '800 ' + untilSize + 'px ' + FONT; } while (ctx.measureText(until).width > W - 2 * pad - 24 && --untilSize > 18);
+    ctx.fillText(until, W / 2, y);
+    y += 38;
+    ctx.fillStyle = MUTED;
+    ctx.font = '500 20px ' + FONT;
+    ctx.fillText('Show this code to the driver when you board.', W / 2, y);
+    ctx.font = '500 16px ' + FONT;
+    ctx.fillText('Ticket ' + t.id + ' · One journey · Hop App', W / 2, H - 52);
+    ctx.textAlign = 'left';
+
+    return canvas;
+}
+
+// hop-ticket-7-2026-11-19-0930.png
+function ticketFileName(t) {
+    const when = t.travel_at ? '-' + t.travel_at.slice(0, 10) + '-' + t.travel_at.slice(11, 16).replace(':', '') : '';
+    return 'hop-ticket-' + t.id + when + '.png';
+}
+
+function saveStatus(message) {
+    $('qr-save-status').textContent = message;
+    $('qr-save-status').hidden = !message;
+}
+
+let savedImageUrl = null;   // the picture's blob: address, kept while the pop-up shows it
+
+function clearSavedImage() {
+    $('qr-save-done').hidden = true;
+    $('qr-save-preview').removeAttribute('src');
+    $('qr-save-link').removeAttribute('href');
+    if (savedImageUrl) URL.revokeObjectURL(savedImageUrl);
+    savedImageUrl = null;
+}
+
+// Starts the download, and shows the picture with a Download image link. Some browsers hold back a
+// download the page starts by itself; a link the person clicks, or right-clicking the picture, always works.
+function downloadFile(blob, name) {
+    clearSavedImage();
+    savedImageUrl = URL.createObjectURL(blob);
+    $('qr-save-preview').src = savedImageUrl;
+    $('qr-save-link').href = savedImageUrl;
+    $('qr-save-link').download = name;
+    $('qr-save-done').hidden = false;
+
+    // Inside the pop-up: while it is open, the rest of the page can't be clicked, even by script
+    const link = document.createElement('a');
+    link.href = savedImageUrl;
+    link.download = name;
+    link.hidden = true;
+    qrDialog.appendChild(link);
+    link.click();
+    link.remove();
+}
+
+// Phones get the share sheet (Save Image puts it in Photos); computers get a normal download
+async function saveTicketImage() {
+    const t = shownTicket;
+    if (!t || !t.qr_token) return;
+    if (typeof qrcode !== 'function') { saveStatus("The ticket image couldn't be made. Please refresh the page."); return; }
+
+    $('qr-save').disabled = true;
+    try {
+        const blob = await new Promise((resolve, reject) =>
+            drawTicketCard(t).toBlob((b) => (b ? resolve(b) : reject(new Error('No image'))), 'image/png'));
+        const name = ticketFileName(t);
+
+        const phone = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        const file = typeof File === 'function' ? new File([blob], name, { type: 'image/png' }) : null;
+        if (phone && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+                await navigator.share({ files: [file], title: 'Hop ticket' });
+                saveStatus('');
+                return;
+            } catch (error) {
+                if (error && error.name === 'AbortError') { saveStatus(''); return; }   // closed the share sheet
+                // Sharing didn't work: fall back to a download below
+            }
+        }
+        downloadFile(blob, name);
+        saveStatus('Ticket image ready. If it isn\'t in your Downloads folder, use Download image. ' +
+            ' Anyone with this picture can use the ticket, so keep it to yourself.');
+    } catch (error) {
+        console.error('Could not save the ticket image:', error);
+        saveStatus("The ticket image couldn't be saved. Please try again.");
+    } finally {
+        $('qr-save').disabled = false;
+    }
+}
+
+$('qr-save').addEventListener('click', saveTicketImage);
+qrDialog.addEventListener('close', clearSavedImage);
+
+// Keeps the page (not the tickets, they are above) on the phone so it opens without a connection
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch((error) => console.warn('Offline page not available:', error));
+}
 
 // =========================================
 //  Choose a journey on this page (Buy a ticket tab)

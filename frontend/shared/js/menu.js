@@ -21,6 +21,11 @@ const SUPPORT_ITEM = { label: 'Help & Support', href: '../support/support.html',
 async function logout() {
     // The bar and start page are the person's own: don't leave them behind for the next person to log in
     try { localStorage.removeItem('hop.nav'); } catch (error) { /* nothing to forget */ }
+    // Nor their tickets kept for offline use (tickets.js), or whose they were (auth.js)
+    try {
+        localStorage.removeItem('hop.offlineTickets');
+        localStorage.removeItem('hop.offlineOwner');
+    } catch (error) { /* nothing to forget */ }
     try {
         await fetch('../../backend/auth/logout.php');
     } catch (error) {

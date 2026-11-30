@@ -425,6 +425,16 @@ async function startPageUrl() {
     }
 })();
 
+// Tickets kept for offline use (tickets.js) belong to whoever was logged in last on this phone.
+// Someone else logging in (without that person logging out first) must not see them.
+function keepOfflineTicketsFor(email) {
+    const owner = String(email || '').trim().toLowerCase();
+    try {
+        if (localStorage.getItem('hop.offlineOwner') !== owner) localStorage.removeItem('hop.offlineTickets');
+        localStorage.setItem('hop.offlineOwner', owner);
+    } catch (error) { /* storage blocked: tickets.js can't have saved any either */ }
+}
+
 async function handleLogin(event) {
     event.preventDefault();
 
@@ -444,6 +454,7 @@ async function handleLogin(event) {
         const data = await readJson(response);
 
         if (data.success) {
+            keepOfflineTicketsFor(formData.get('user_email'));
             window.location.href = await startPageUrl();
             return; // page is navigating away, leave the button as is
         }

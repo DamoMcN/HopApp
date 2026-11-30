@@ -128,6 +128,19 @@
         </div>
 
         <div id="panel-tickets" role="tabpanel" aria-labelledby="tab-tickets">
+            <!-- Shown by tickets.js when the server can't be reached: the tickets saved on this phone are listed -->
+            <div class="offline-note" id="offline-note" role="status" hidden>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.2-1.6M1.4 9a15 15 0 0 1 4.3-2.8M10.7 5.1A15 15 0 0 1 22.6 9"/>
+                    <circle cx="12" cy="20" r="1"/>
+                </svg>
+                <div>
+                    <strong id="offline-title">You're offline</strong>
+                    <p id="offline-text"></p>
+                </div>
+            </div>
+
             <a class="plan-btn" id="plan-btn" href="../map/map.html?mode=tickets" hidden>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -194,6 +207,14 @@
         <p class="qr-when" id="qr-when"></p>
         <div id="qr-code" class="qr-box qr-big"></div>
         <p class="qr-hint" id="qr-hint">Show this code to the driver when you board.</p>
+        <!-- Saves the ticket as a picture (tickets.js), so it can be shown from Photos with no signal -->
+        <button id="qr-save" class="buy-btn qr-save" type="button" hidden>Save ticket image</button>
+        <p class="qr-save-status" id="qr-save-status" role="status" hidden></p>
+        <!-- The saved picture, with a link to download it again (some browsers hold back a download the page starts itself) -->
+        <div class="qr-save-done" id="qr-save-done" hidden>
+            <img id="qr-save-preview" alt="Your ticket as a picture">
+            <a id="qr-save-link" class="qr-save-link" download>Download image</a>
+        </div>
         <button id="qr-close" class="pay-secondary" type="button">Close</button>
     </dialog>
 
