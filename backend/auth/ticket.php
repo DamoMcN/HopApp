@@ -10,7 +10,8 @@
 // The price is always worked out here from the card type and the number of passengers, never taken from the request.
 // A ticket is for one date and time (Irish time) and is valid for 90 minutes from then.
 
-session_start();
+require_once __DIR__ . '/../session_boot.php';
+hop_session_start();
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 

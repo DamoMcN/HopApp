@@ -15,7 +15,8 @@
 // moves. A real provider (e.g. Stripe test mode) would be added inside
 // charge_payment() below, which is the only place a payment is made.
 
-session_start();
+require_once __DIR__ . '/../session_boot.php';
+hop_session_start();
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 
