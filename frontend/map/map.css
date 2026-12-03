@@ -1750,3 +1750,141 @@ button.stop-chips-more {
     color: var(--text-muted);
     font-size: 0.85rem;
 }
+
+/* ---------- Favourites ---------- */
+.location-row[hidden],
+.location-off[hidden],
+.fav-card[hidden],
+.fav-subtitle[hidden],
+.fav-note[hidden] {
+    display: none;
+}
+
+.location-off {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.fav-card {
+    margin-bottom: 0.75rem;
+    padding: 0.65rem 0.8rem 0.75rem;
+    background: var(--surface-color);
+    border-radius: 14px;
+}
+
+.fav-title,
+.fav-subtitle {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--card-ink);
+}
+
+.fav-subtitle {
+    margin-top: 0.75rem;
+}
+
+.fav-note {
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-muted);
+}
+
+.fav-list {
+    list-style: none;
+    padding: 0;
+}
+
+.fav-row {
+    display: flex;
+    align-items: center;
+    margin-top: 0.5rem;
+    background: #ffffff;
+    border-radius: 12px;
+}
+
+.fav-open {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.3rem 0.2rem 0.3rem 0.7rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    color: var(--card-ink);
+    background: none;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.fav-open:disabled {
+    color: var(--text-muted);
+    cursor: default;
+}
+
+.fav-open:focus-visible,
+.fav-star:focus-visible,
+.popup-fav:focus-visible {
+    outline: 3px solid var(--card-ink);
+    outline-offset: 2px;
+}
+
+.fav-label {
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.fav-star {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: var(--card-ink);
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.fav-star[aria-pressed="true"] path {
+    fill: #f2b63d;
+    stroke: #a8730a;
+}
+
+/* A star on the right of a search result */
+.result.has-star {
+    padding-right: 3.2rem;
+}
+
+.result .fav-star {
+    position: absolute;
+    right: 0.1rem;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Save stop, at the top of a stop popup */
+.popup-fav {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 0.5rem;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--card-ink);
+    background: var(--surface-color);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.popup-fav[aria-pressed="true"] {
+    background: #f6e3b4;
+}

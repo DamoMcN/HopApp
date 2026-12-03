@@ -79,17 +79,14 @@
 
             <div class="sheet-body" id="sheet-body">
                 <div class="sheet-scroll">
-                  <!-- My location: one switch for the whole map. Greyed out when the browser blocks location. -->
-                  <div class="location-row" id="location-row">
-                      <div class="location-text">
-                          <strong id="location-title">My location</strong>
-                          <small id="location-status" role="status" aria-live="polite">Off</small>
-                      </div>
-                      <label class="switch">
-                          <input type="checkbox" id="location-switch" role="switch" aria-labelledby="location-title" aria-describedby="location-status">
-                          <span class="switch-track" aria-hidden="true"></span>
-                      </label>
-                  </div>
+                  <!-- Saved routes and stops (map.js, backend/auth/favourites.php). Shown above everything else when you are logged in. -->
+                  <section class="fav-card" id="fav-card" aria-labelledby="fav-title" hidden>
+                      <h2 class="fav-title" id="fav-title">Favourite routes</h2>
+                      <p class="fav-note" id="fav-note"></p>
+                      <ul class="fav-list" id="fav-routes" aria-label="Favourite routes"></ul>
+                      <h3 class="fav-subtitle" id="fav-stops-title" hidden>Favourite stops</h3>
+                      <ul class="fav-list" id="fav-stops" aria-label="Favourite stops"></ul>
+                  </section>
 
                   <!-- Limits stop search and journeys to wheelchair accessible stops (map.js reads data/accessibility.json) -->
                   <label class="check-row" for="filter-accessible">
@@ -105,6 +102,7 @@
                         <ul class="nearby-list" id="nearby-list"></ul>
                     </details>
                     <p class="idle-hint">Search a place, bus stop or route number above to see which buses to take.</p>
+                    <button type="button" id="location-off" class="link-btn location-off" hidden>Turn off my location</button>
                   </div>
 
                   <!-- A destination is chosen: where you are, and the buses that get you there -->
@@ -151,6 +149,7 @@
                     <div class="route-head">
                         <span id="route-badge" class="route-badge-slot"></span>
                         <div class="point-text"><strong id="route-title"></strong><small id="route-sub"></small></div>
+                        <span id="route-fav-slot"></span>
                         <button type="button" id="route-clear" class="icon-btn" aria-label="Close route">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                  stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
@@ -176,6 +175,18 @@
                   </div>
 
                   <p id="live-status" class="live-status" role="status" aria-live="polite" hidden></p>
+
+                  <!-- My location: one switch for the whole map. Greyed out when the browser blocks location. Hidden while location is on. -->
+                  <div class="location-row" id="location-row">
+                      <div class="location-text">
+                          <strong id="location-title">My location</strong>
+                          <small id="location-status" role="status" aria-live="polite">Off</small>
+                      </div>
+                      <label class="switch">
+                          <input type="checkbox" id="location-switch" role="switch" aria-labelledby="location-title" aria-describedby="location-status">
+                          <span class="switch-track" aria-hidden="true"></span>
+                      </label>
+                  </div>
 
                   <ul class="legend" aria-label="Map key">
                       <li><span class="dot dot-stop"></span>Stop</li>

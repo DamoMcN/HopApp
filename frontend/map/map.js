@@ -259,6 +259,7 @@ async function loadRoutes() {
     }
 
     buildStopIndex();
+    renderFavourites();      // saved routes can be opened now the route data is here
     refreshLocationFeatures();
     hideMapMessage();
     onRoutesLoaded();
@@ -776,6 +777,8 @@ function stopCard(stop, extraLines, titlePrefix) {
         box.appendChild(line);
     });
 
+    box.appendChild(favStopButton(stop));
+
     // Buses that stop here. Tap a number to show only that bus under Next buses, tap more numbers to
     // add them, tap a picked number to remove it, or the x to show every bus again.
     const filter = new Set();     // the route numbers picked; empty means every bus
@@ -958,6 +961,8 @@ function updateLocationUI() {
     sw.checked = locActive();
     sw.disabled = !usable;
     $('location-row').classList.toggle('is-disabled', !usable);
+    $('location-row').hidden = locActive();          // on: the row goes, "Turn off my location" takes over
+    $('location-off').hidden = !locActive();
     $('location-status').textContent = locStatusText();
 
     const btn = locateButton;
@@ -1186,6 +1191,7 @@ function turnOff() {
 $('location-switch').addEventListener('change', (event) => {
     if (event.target.checked) turnOn(); else turnOff();
 });
+$('location-off').addEventListener('click', turnOff);
 
 // Stop using the GPS while the tab is hidden
 document.addEventListener('visibilitychange', () => {
@@ -1273,6 +1279,7 @@ function setView(view) {
     ['idle', 'journey', 'route'].forEach((v) => { $('view-' + v).hidden = v !== view; });
     if (view !== 'idle') expandSheet();
     updateSearchClear();
+    updateFavVisibility();
 }
 
 function setHint(text) {
@@ -1339,6 +1346,11 @@ function createCombobox(input, list, config) {
             sub.textContent = item.sub;
             li.appendChild(title);
             li.appendChild(sub);
+            if (item.type === 'route') {
+                li.classList.add('has-star');
+                const p = item.feature.properties;
+                li.appendChild(favStar('route', p.route_id, favRouteLabel(item.feature), 'route ' + p.short_name));
+            }
             li.addEventListener('click', () => choose(item));
             list.appendChild(li);
         });
@@ -2024,6 +2036,9 @@ async function showRoute(feature) {
     slot.appendChild(routeBadge(feature));
     $('route-title').textContent = p.long_name || p.display_name;
     $('route-sub').textContent = p.agency_name || '';
+    const favSlot = $('route-fav-slot');
+    favSlot.innerHTML = '';
+    favSlot.appendChild(favStar('route', p.route_id, favRouteLabel(feature), 'route ' + p.short_name));
     setView('route');
 
     activeRoute = feature;
@@ -2101,8 +2116,176 @@ accessBox.addEventListener('change', () => {
 });
 
 // =========================================
+//  Favourites
+//  Saved routes and stops are kept with the account (backend/auth/favourites.php), so they are
+//  still there next time, on any device. The card sits at the top of the panel when nothing is open.
+// =========================================
+
+const FAV_URL = '../../backend/auth/favourites.php';
+const STAR_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
+    'stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+
+let favourites = [];        // [{ type: 'route' | 'stop', item_id, label }]
+let favState = 'loading';   // 'loading' | 'ready' | 'logged_out' | 'error'
+
+function isFavourite(type, id) {
+    return favourites.some((f) => f.type === type && f.item_id === String(id));
+}
+
+function favRouteLabel(feature) {
+    const p = feature.properties;
+    return [p.short_name, p.long_name].filter(Boolean).join(' ');
+}
+
+async function loadFavourites() {
+    try {
+        const response = await fetch(FAV_URL, { cache: 'no-store' });
+        if (response.status === 401) {
+            favState = 'logged_out';
+            favourites = [];
+        } else {
+            const data = await response.json();
+            if (!data.success) throw new Error(data.error || 'HTTP ' + response.status);
+            favourites = data.favourites;
+            favState = 'ready';
+        }
+    } catch (error) {
+        console.warn('Could not load favourites:', error);
+        favState = 'error';
+    }
+    renderFavourites();
+}
+
+// Saves or removes one favourite, then redraws every star and the card
+async function toggleFavourite(type, id, label) {
+    if (favState === 'logged_out') {
+        showToast('Log in to save favourites.');
+        return;
+    }
+    if (favState !== 'ready') {
+        showToast("Favourites aren't available right now.");
+        return;
+    }
+
+    const adding = !isFavourite(type, id);
+    try {
+        const response = await fetch(FAV_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: adding ? 'add' : 'remove', type: type, item_id: String(id), label: label })
+        });
+        if (response.status === 401) {
+            favState = 'logged_out';
+            favourites = [];
+            renderFavourites();
+            showToast('Log in to save favourites.');
+            return;
+        }
+        const data = await response.json();
+        if (!data.success) throw new Error(data.error || 'HTTP ' + response.status);
+        favourites = data.favourites;
+    } catch (error) {
+        console.warn('Could not update favourites:', error);
+        showToast(adding ? "Couldn't save that. Please try again." : "Couldn't remove that. Please try again.");
+        return;
+    }
+    renderFavourites();
+    showToast(adding ? label + ' saved to favourites' : label + ' removed from favourites');
+}
+
+// A star (or the stop popup's Save stop button) that always shows the current saved state
+function syncFavButton(button) {
+    const saved = isFavourite(button.dataset.favType, button.dataset.favId);
+    const name = button.dataset.favName;
+    button.setAttribute('aria-pressed', String(saved));
+    if (button.classList.contains('popup-fav')) {
+        button.textContent = saved ? '★ Saved' : '☆ Save stop';
+        return;
+    }
+    const text = saved ? 'Remove ' + name + ' from favourites' : 'Save ' + name + ' to favourites';
+    button.setAttribute('aria-label', text);
+    button.title = text;
+}
+
+function favButton(type, id, label, name, className) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = className;
+    button.dataset.favType = type;
+    button.dataset.favId = String(id);
+    button.dataset.favName = name;
+    if (className === 'fav-star') button.innerHTML = STAR_SVG;
+    button.addEventListener('click', (event) => {
+        event.stopPropagation();
+        toggleFavourite(type, id, label);
+    });
+    syncFavButton(button);
+    return button;
+}
+
+function favStar(type, id, label, name) {
+    return favButton(type, id, label, name, 'fav-star');
+}
+
+function favStopButton(stop) {
+    return favButton('stop', stop.id, stop.name, 'stop ' + stop.name, 'popup-fav');
+}
+
+function updateFavVisibility() {
+    $('fav-card').hidden = !(favState === 'ready' && currentView === 'idle');
+}
+
+function favRow(fav, onOpen, badge) {
+    const li = document.createElement('li');
+    li.className = 'fav-row';
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'fav-open';
+    if (badge) open.appendChild(badge);
+    const text = document.createElement('span');
+    text.className = 'fav-label';
+    text.textContent = fav.label;
+    open.appendChild(text);
+    if (onOpen) open.addEventListener('click', onOpen); else open.disabled = true;
+    li.appendChild(open);
+    li.appendChild(favStar(fav.type, fav.item_id, fav.label, fav.label));
+    return li;
+}
+
+function renderFavourites() {
+    const routesList = $('fav-routes');
+    const stopsList = $('fav-stops');
+    routesList.innerHTML = '';
+    stopsList.innerHTML = '';
+
+    const routes = favourites.filter((f) => f.type === 'route');
+    const stops = favourites.filter((f) => f.type === 'stop');
+
+    routes.forEach((fav) => {
+        const feature = allRoutes.find((f) => f.properties.route_id === fav.item_id) || null;
+        const label = feature ? { type: fav.type, item_id: fav.item_id, label: favRouteLabel(feature) } : fav;
+        routesList.appendChild(favRow(label, feature ? () => showRoute(feature) : null, feature ? routeBadge(feature) : null));
+    });
+    stops.forEach((fav) => {
+        const stop = stopIndex.get(fav.item_id) || null;
+        stopsList.appendChild(favRow(fav, stop ? () => setDestination({
+            kind: 'stop', name: stop.name, lat: stop.lat, lon: stop.lon, stop: stop
+        }) : null, null));
+    });
+
+    $('fav-stops-title').hidden = stops.length === 0;
+    const note = $('fav-note');
+    note.textContent = routes.length ? '' : 'Nothing saved yet. Search a route, then tap the star to keep it here.';
+    note.hidden = routes.length > 0;
+
+    document.querySelectorAll('.fav-star, .popup-fav').forEach(syncFavButton);
+    updateFavVisibility();
+}
+
+// =========================================
 //  Go
 // =========================================
 
 loadRoutes();
+loadFavourites();
 initLocation();
