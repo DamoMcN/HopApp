@@ -12,7 +12,8 @@
 // Email and password changes need the current password, so someone using an
 // unlocked phone can't take over the account.
 
-session_start();
+require_once __DIR__ . '/../session_boot.php';
+hop_session_start();
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 
@@ -172,6 +173,16 @@ if ($action === 'password') {
         server_error('Password update failed: ' . $e->getMessage());
     }
     session_regenerate_id(true);
+    // Other devices that stayed logged in have to log in again with the new password.
+    // This one keeps its saved login if Stay logged in is on.
+    try {
+        hop_forget_all_stay_tokens($pdo, $userId);
+        $stay = $pdo->prepare('SELECT stay_logged_in FROM settings WHERE user_id = ?');
+        $stay->execute([$userId]);
+        if ((int) $stay->fetchColumn() === 1) hop_issue_stay_token($pdo, $userId);
+    } catch (Throwable $e) {
+        error_log('[HopApp account] Stay logged in after password change: ' . $e->getMessage());
+    }
     respond(['success' => true, 'message' => 'Your password has been changed.']);
 }
 

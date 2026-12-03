@@ -92,7 +92,28 @@ CREATE TABLE IF NOT EXISTS `settings` (
   `theme` enum('light','dark','system') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'system',
   `default_tab` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'home',
   `navbar_layout` json DEFAULT NULL,
+  `stay_logged_in` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Keep this person logged in on their devices for 30 days.',
   PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `login_tokens`
+-- One row per browser that chose Stay logged in (see stay_logged_in_migration.sql).
+--
+
+DROP TABLE IF EXISTS `login_tokens`;
+CREATE TABLE IF NOT EXISTS `login_tokens` (
+  `token_id` int NOT NULL AUTO_INCREMENT,
+  `user_id` int NOT NULL,
+  `selector` char(24) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token_hash` char(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `expires_at` datetime NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`token_id`),
+  UNIQUE KEY `selector` (`selector`),
+  KEY `user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -209,6 +230,12 @@ ALTER TABLE `saved_cards`
 --
 ALTER TABLE `settings`
   ADD CONSTRAINT `settings_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `login_tokens`
+--
+ALTER TABLE `login_tokens`
+  ADD CONSTRAINT `login_tokens_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`user_id`) ON DELETE CASCADE;
 
 --
 -- Constraints for table `user_preferences`

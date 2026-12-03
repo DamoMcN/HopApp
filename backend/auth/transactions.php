@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../session_boot.php';
+hop_session_start();
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 

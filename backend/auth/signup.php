@@ -126,6 +126,15 @@ try {
         $isStudent,
         $cardTypeDb
     ]);
+    // Stay logged in: saved with the account, and used the next time they log in
+    if (isset($_POST['stay_logged_in'])) {
+        try {
+            $pdo->prepare('INSERT INTO settings (user_id, stay_logged_in) VALUES (?, 1) ON DUPLICATE KEY UPDATE stay_logged_in = 1')
+                ->execute([(int) $pdo->lastInsertId()]);
+        } catch (PDOException $e) {
+            error_log('[HopApp signup] Stay logged in not saved: ' . $e->getMessage());   // the account itself is fine
+        }
+    }
     respond(true, 'Account created successfully.');
 } catch (PDOException $e) {
     // 23000 = duplicate key: someone registered this email a moment ago

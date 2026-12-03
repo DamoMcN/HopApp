@@ -1,9 +1,17 @@
 <?php
 // Log Out: ends the session, so the login page no longer sees the user as logged in.
 // Called by Log Out in the side menu (frontend/shared/js/menu.js).
-session_start();
+require_once __DIR__ . '/../session_boot.php';
+session_start();   // not hop_session_start(): logging out must not log the person straight back in
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
+
+// A saved "Stay logged in" login on this browser ends too
+try {
+    hop_forget_stay_token(hop_pdo());
+} catch (Throwable $e) {
+    error_log('[HopApp logout] ' . $e->getMessage());
+}
 
 $_SESSION = [];
 

@@ -3,6 +3,7 @@ session_start();
 header('Content-Type: application/json');
 
 require_once __DIR__ . '/../db_connect.php';   // database settings live in one place
+require_once __DIR__ . '/../session_boot.php';   // hop_set_session() and Stay logged in
 
 // $code lets the front end pick a friendly message (for example 'bad_credentials')
 function respond($success, $message = '', $code = null) {
@@ -48,9 +49,15 @@ if (!$foundUser || !password_verify($password, $foundUser['password_hash'])) {
 
 // Remember who is logged in, for card.html and other pages later
 session_regenerate_id(true);
-$_SESSION['email']     = $foundUser['email'];
-$_SESSION['f_name']    = $foundUser['f_name'];
-$_SESSION['card_type'] = $foundUser['card_type'];
-$_SESSION['card_number'] = $foundUser['card_number'];
+hop_set_session($foundUser);
+
+// Stay logged in: if this account chose it (at sign-up or in Settings), keep this browser logged in for 30 days
+try {
+    $stay = $pdo->prepare('SELECT stay_logged_in FROM settings WHERE user_id = ?');
+    $stay->execute([$foundUser['user_id']]);
+    if ((int) $stay->fetchColumn() === 1) hop_issue_stay_token($pdo, (int) $foundUser['user_id']);
+} catch (Throwable $e) {
+    error_log('[HopApp login] Stay logged in: ' . $e->getMessage());   // logging in still works without it
+}
 
 respond(true, 'Logged in.');

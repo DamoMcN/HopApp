@@ -9,7 +9,8 @@
 // Saved in the existing `settings` table: navbar_layout (JSON list of page ids) and default_tab.
 // Someone who has never saved anything gets the default bar.
 
-session_start();
+require_once __DIR__ . '/../session_boot.php';
+hop_session_start();
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 
