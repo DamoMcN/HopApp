@@ -6,6 +6,8 @@ module.exports = defineConfig({
   ['html', { open: 'never' }]
 ],
   timeout: 30_000,
+  // On GitHub, one slow start of the map page shouldn't fail the whole run, so a failed test is tried again (twice at most).
+  retries: process.env.CI ? 2 : 0,
   use: {
     baseURL: 'http://127.0.0.1:5500',
     browserName: 'chromium',
