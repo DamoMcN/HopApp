@@ -149,6 +149,16 @@
             <a class="settings-button" id="customise-link" href="customise.html">Customise app</a>
         </section>
 
+        <section class="settings-panel" aria-labelledby="stay-heading">
+            <h2 id="stay-heading">Stay logged in</h2>
+            <label class="auto-topup-option">
+                <input id="stay-logged-in" type="checkbox" disabled>
+                <span>Keep me logged in for 30 days on the devices I log in on</span>
+            </label>
+            <p class="settings-help">Only use this on your own phone or computer. If you turn it off, each device asks you to log in again once its browser is closed. Changing your password also logs your other devices out.</p>
+            <p id="stay-message" class="settings-message" role="status" aria-live="polite"></p>
+        </section>
+
         <section class="settings-panel" aria-labelledby="card-heading">
             <h2 id="card-heading">Card settings</h2>
             <p class="settings-intro">Freeze your card temporarily. You can unfreeze it here later.</p>
@@ -179,6 +189,7 @@
     <script src="../shared/js/menu.js?v=20261122-accessible-nav"></script>
     <script src="setting.js?v=20261112-profile-links"></script>
     <script src="account.js?v=20261128-pencils"></script>
-    <script src="settings-search.js?v=20261128-pencils"></script>
+    <script src="stay-logged-in.js?v=20261203-stay"></script>
+    <script src="settings-search.js?v=20261203-stay"></script>
 </body>
 </html>
