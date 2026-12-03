@@ -4,9 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hop App - Customise app</title>
+    <script src="../shared/js/theme.js"></script>
     <link rel="stylesheet" href="../shared/css/main.css">
     <link rel="stylesheet" href="../shared/css/navbar.css">
     <link rel="stylesheet" href="customise.css?v=20261127-customise">
+    <link rel="stylesheet" href="../shared/css/dark.css">
 </head>
 <body class="app-page has-bottom-nav">
     <header class="app-header">
@@ -25,6 +27,8 @@
                     aria-selected="true">Navigation bar</button>
             <button type="button" role="tab" class="customise-tab" id="tab-start" aria-controls="panel-start"
                     aria-selected="false" tabindex="-1">Start page</button>
+            <button type="button" role="tab" class="customise-tab" id="tab-look" aria-controls="panel-look"
+                    aria-selected="false" tabindex="-1">Appearance</button>
         </div>
 
         <div id="panel-bar" role="tabpanel" aria-labelledby="tab-bar">
@@ -50,9 +54,15 @@
             <p class="customise-note">You can pick a page that isn&rsquo;t in your bar. It will still open first.</p>
         </div>
 
+        <div id="panel-look" role="tabpanel" aria-labelledby="tab-look" hidden>
+            <p class="customise-intro">Choose how Hop looks. It changes straight away and is saved to your account.</p>
+            <div class="start-list" id="look-list" role="radiogroup" aria-label="Appearance"></div>
+            <p class="customise-message" id="look-message" role="status" aria-live="polite"></p>
+        </div>
+
         <p class="customise-message" id="customise-message" role="status" aria-live="polite"></p>
 
-        <div class="customise-actions">
+        <div class="customise-actions" id="customise-actions">
             <button type="button" class="customise-save" id="save" disabled>Save changes</button>
             <button type="button" class="customise-reset" id="reset">Reset</button>
         </div>
@@ -60,5 +70,6 @@
 
     <script src="../shared/js/navbar.js"></script>
     <script src="customise.js"></script>
+    <script src="appearance.js"></script>
 </body>
 </html>

@@ -48,23 +48,29 @@
 
     // ---------- Tabs ----------
 
+    const TAB_NAMES = ['bar', 'start', 'look'];
+
     function setTab(name) {
-        $('panel-bar').hidden = name !== 'bar';
-        $('panel-start').hidden = name !== 'start';
-        ['bar', 'start'].forEach((tabName) => {
+        TAB_NAMES.forEach((tabName) => {
+            $('panel-' + tabName).hidden = tabName !== name;
             const tab = $('tab-' + tabName);
             tab.setAttribute('aria-selected', String(tabName === name));
             tab.tabIndex = tabName === name ? 0 : -1;
         });
+        // Save and Reset are for the bar and start page. Appearance changes straight away.
+        const forBar = name !== 'look';
+        $('customise-actions').hidden = !forBar;
+        $('customise-message').hidden = !forBar;
     }
 
-    ['bar', 'start'].forEach((name) => {
+    TAB_NAMES.forEach((name) => {
         const tab = $('tab-' + name);
         tab.addEventListener('click', () => setTab(name));
         tab.addEventListener('keydown', (event) => {
             if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
             event.preventDefault();
-            const other = name === 'bar' ? 'start' : 'bar';
+            const step = event.key === 'ArrowRight' ? 1 : -1;
+            const other = TAB_NAMES[(TAB_NAMES.indexOf(name) + step + TAB_NAMES.length) % TAB_NAMES.length];
             setTab(other);
             $('tab-' + other).focus();
         });

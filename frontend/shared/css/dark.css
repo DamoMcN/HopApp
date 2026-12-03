@@ -1,0 +1,225 @@
+/* Dark mode. Loaded last on every page. It only does anything while theme.js has put
+   data-theme="dark" on <html> (Customise app > Appearance, or the device's own setting). */
+
+:root[data-theme="dark"] {
+    /* The app's colours, swapped. Every page already uses these, so most of it follows. */
+    --background-color: #17131f;
+    --surface-color: #2a2236;
+    --text-main: #ece8f3;
+    --text-muted: #aaa2b9;
+    --card-ink: #eadffb;               /* headings and labels that are dark purple in light mode */
+    --primary-color: #6a48a6;          /* buttons: a deeper purple, so their light text stays readable */
+    --secondary-color: #8566c4;
+    --positive: #5fd18b;
+    --negative: #ff8f81;
+
+    /* Extra colours for the things that were plain white or pale purple */
+    --dark-panel: #211b2c;             /* cards, inputs and sheets that were white */
+    --dark-line: #3f3453;              /* borders that were pale purple or grey */
+    --dark-soft: #342b45;              /* pale purple fills */
+}
+
+/* ---------- Page and shared parts ---------- */
+:root[data-theme="dark"] body {
+    color: var(--text-main);
+}
+
+:root[data-theme="dark"] .form-group input,
+:root[data-theme="dark"] .form-group select,
+:root[data-theme="dark"] .settings-input,
+:root[data-theme="dark"] .settings-select,
+:root[data-theme="dark"] .settings-search input,
+:root[data-theme="dark"] .date-input,
+:root[data-theme="dark"] .when-field select,
+:root[data-theme="dark"] .builder-field select,
+:root[data-theme="dark"] .pax select,
+:root[data-theme="dark"] .route-ticket-row select {
+    color: var(--text-main);
+    background-color: var(--dark-panel);
+    border-color: var(--dark-line);
+}
+
+:root[data-theme="dark"] .auth-container,
+:root[data-theme="dark"] .contact-link,
+:root[data-theme="dark"] .saved-card,
+:root[data-theme="dark"] dialog.notice,
+:root[data-theme="dark"] .modal-content,
+:root[data-theme="dark"] .options span {
+    color: var(--text-main);
+    background-color: var(--dark-panel);
+    border-color: var(--dark-line);
+}
+
+:root[data-theme="dark"] dialog {
+    color: var(--text-main);
+}
+
+:root[data-theme="dark"] .bottom-nav-inner {
+    border-color: var(--dark-line);
+}
+
+/* The Hop card and the pretend wallet card are physical-looking cards, so they keep their own dark purple text */
+:root[data-theme="dark"] .hop-card,
+:root[data-theme="dark"] .wallet-card {
+    --card-ink: #3d2a5c;
+}
+
+/* ---------- White boxes become dark panels ---------- */
+:root[data-theme="dark"] .nav-move,
+:root[data-theme="dark"] .nav-row.is-dragging,
+:root[data-theme="dark"] .start-option,
+:root[data-theme="dark"] .swap-btn,
+:root[data-theme="dark"] .builder-results,
+:root[data-theme="dark"] .picker-results,
+:root[data-theme="dark"] .search-results,
+:root[data-theme="dark"] .bus-row,
+:root[data-theme="dark"] .nearby-item,
+:root[data-theme="dark"] .option-card,
+:root[data-theme="dark"] .pill-btn,
+:root[data-theme="dark"] dialog.loc-dialog,
+:root[data-theme="dark"] .field input[type="text"]:focus {
+    color: var(--text-main);
+    background-color: var(--dark-panel);
+    border-color: var(--dark-line);
+}
+
+/* A selected tab, lifted from the strip it sits in */
+:root[data-theme="dark"] .customise-tab[aria-selected="true"],
+:root[data-theme="dark"] .tickets-tab[aria-selected="true"],
+:root[data-theme="dark"] .sheet-tab[aria-selected="true"] {
+    color: var(--text-main);
+    background: var(--dark-soft);
+}
+
+/* Dialogs sit on a darker backdrop */
+:root[data-theme="dark"] dialog::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Pale purple fills and lines ---------- */
+:root[data-theme="dark"] .access-status,
+:root[data-theme="dark"] .stop-chips-clear,
+:root[data-theme="dark"] .tx-icon,
+:root[data-theme="dark"] .sheet-handle {
+    color: var(--text-main);
+    background: var(--dark-soft);
+}
+
+:root[data-theme="dark"] .live-status {
+    color: #f3d3ad;
+    background: #3b2b1b;
+}
+
+:root[data-theme="dark"] .continue-btn:disabled,
+:root[data-theme="dark"] .buy-btn:disabled,
+:root[data-theme="dark"] .customise-save:disabled {
+    color: #8f84a3;
+    background: var(--dark-soft);
+}
+
+:root[data-theme="dark"] .nav-switch,
+:root[data-theme="dark"] .switch-track {
+    background: #5b4e70;
+}
+
+:root[data-theme="dark"] .chip span,
+:root[data-theme="dark"] .legend,
+:root[data-theme="dark"] .journey-actions,
+:root[data-theme="dark"] .pay-rows div,
+:root[data-theme="dark"] .when,
+:root[data-theme="dark"] .builder-results li + li,
+:root[data-theme="dark"] .profile-row,
+:root[data-theme="dark"] .account-edit {
+    border-color: var(--dark-line);
+}
+
+:root[data-theme="dark"] .customise-tab,
+:root[data-theme="dark"] .customise-label,
+:root[data-theme="dark"] .customise-intro,
+:root[data-theme="dark"] .customise-note,
+:root[data-theme="dark"] .customise-message,
+:root[data-theme="dark"] .start-text small,
+:root[data-theme="dark"] .nav-lock,
+:root[data-theme="dark"] .nav-grip,
+:root[data-theme="dark"] .nav-move:disabled {
+    color: var(--text-muted);
+}
+
+/* The topup dial's empty ring */
+:root[data-theme="dark"] .dial-track {
+    stroke: var(--dark-soft);
+}
+
+/* On time, early and late chips */
+:root[data-theme="dark"] .delay-chip.is-ontime,
+:root[data-theme="dark"] .delay-chip.is-early {
+    color: #a7f0c3;
+    background: #173a26;
+}
+
+:root[data-theme="dark"] .delay-chip.is-late {
+    color: #ffc2bb;
+    background: #4a1f1b;
+}
+
+:root[data-theme="dark"] .stop-time-text small.is-ontime { color: #6fdc9b; }
+:root[data-theme="dark"] .stop-time-text small.is-late { color: #ff9d90; }
+:root[data-theme="dark"] .stop-time-text small.is-early { color: #f0c36b; }
+:root[data-theme="dark"] .option-advice { color: #ffb4aa !important; }
+:root[data-theme="dark"] .card-expiry-note.soon { color: #f0c36b; }
+
+/* Sign-up and log-in notices */
+:root[data-theme="dark"] .notice-icon { background: #4a1f1b; }
+:root[data-theme="dark"] .notice-list { background: #2f1f22; }
+:root[data-theme="dark"] .password-rules li { color: #ff9d90; }
+:root[data-theme="dark"] .password-rules li.met { color: #6fdc9b; }
+
+/* ---------- The map ---------- */
+:root[data-theme="dark"] .map-topbar,
+:root[data-theme="dark"] .plan-sheet {
+    color: var(--text-main);
+    background: rgba(23, 19, 31, 0.96);
+}
+
+:root[data-theme="dark"] .ticket-footer {
+    background: linear-gradient(to bottom, rgba(23, 19, 31, 0), #17131f 30%);
+}
+
+:root[data-theme="dark"] .leaflet-touch .leaflet-bar a,
+:root[data-theme="dark"] .leaflet-bar a {
+    color: var(--text-main);
+    background-color: rgba(33, 27, 44, 0.96);
+}
+
+:root[data-theme="dark"] .locate-btn.is-on {
+    background-color: #2e3b63 !important;
+}
+
+:root[data-theme="dark"] .leaflet-control-attribution {
+    color: var(--text-muted);
+    background: rgba(23, 19, 31, 0.75) !important;
+}
+
+:root[data-theme="dark"] .leaflet-control-attribution a {
+    color: #c7aeef;
+}
+
+:root[data-theme="dark"] .leaflet-container {
+    background: #1d1a24;
+}
+
+/* The map tiles are light, so they are inverted rather than swapped for another set */
+:root[data-theme="dark"] .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.92);
+}
+
+:root[data-theme="dark"] .leaflet-popup-content-wrapper,
+:root[data-theme="dark"] .leaflet-popup-tip {
+    color: var(--text-main);
+    background: var(--dark-panel);
+}
+
+/* The ticket QR code stays black on white so it can be scanned */
+:root[data-theme="dark"] .qr-box {
+    background: #ffffff;
+}
