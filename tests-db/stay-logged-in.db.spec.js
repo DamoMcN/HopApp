@@ -66,7 +66,7 @@ test('Without the saved login a closed browser is logged out', async ({ request,
 test('The database keeps only a hash of the saved login', async ({ request }) => {
   const { userId } = await newUser(request);
   await stayApi(request, true);
-  const [selector, validator] = (await stayCookie(request)).value.split(':');
+  const [selector, validator] = decodeURIComponent((await stayCookie(request)).value).split(':');
   const [stored] = one(`SELECT token_hash FROM login_tokens WHERE user_id = ${userId}`);
   expect(stored).toMatch(/^[a-f0-9]{64}$/);
   expect(stored).not.toBe(validator);
@@ -77,7 +77,7 @@ test('A wrong secret, an expired login or an unknown login does not log in', asy
   const { userId } = await newUser(request);
   await stayApi(request, true);
   const cookie = await stayCookie(request);
-  const [selector] = cookie.value.split(':');
+  const [selector] = decodeURIComponent(cookie.value).split(':');   // PHP url-encodes the ':' in the cookie
 
   const tampered = await browserWith(playwright, baseURL, { ...cookie, value: selector + ':' + 'a'.repeat(64) });
   const unknown = await browserWith(playwright, baseURL, { ...cookie, value: 'b'.repeat(24) + ':' + 'a'.repeat(64) });
