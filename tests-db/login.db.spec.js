@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { runSql } = require('./db');
 const { PASSWORD, signup, login, newUser } = require('./helpers');
 
-// backend/auth/login.php, session.php and frontend/auth/logout.php against the real test database
+// backend/auth/login.php, session.php and logout.php against the real test database
 
 const session = async (request) => (await request.get('backend/auth/session.php')).json();
 
@@ -56,7 +56,7 @@ test('Logging out ends the session', async ({ request }) => {
   await newUser(request);
   expect((await session(request)).logged_in).toBe(true);
 
-  const res = await request.get('frontend/auth/logout.php');
+  const res = await request.get('backend/auth/logout.php');
   expect(await res.json()).toEqual({ success: true });
   expect(await session(request)).toEqual({ logged_in: false });
 });
