@@ -9,7 +9,7 @@
     padding-bottom: 1rem;
 }
 
-/* ---------- Two tabs ---------- */
+/* ---------- Tabs: Navigation bar, Start page, Appearance ---------- */
 .customise-tabs {
     display: flex;
     gap: 4px;
@@ -348,3 +348,25 @@
 }
 
 .customise-group[hidden] { display: none; }
+
+/* ---------- Appearance ---------- */
+.customise-actions[hidden],
+.customise-message[hidden] {
+    display: none;
+}
+
+.look-swatch {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--card-ink);
+    background: var(--surface-color);
+    border-radius: 10px;
+}
+
+.look-swatch svg {
+    width: 22px;
+    height: 22px;
+}

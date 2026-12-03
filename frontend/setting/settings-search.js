@@ -22,6 +22,7 @@
         { title: 'Change password',          section: 'User profile',  target: 'change-password-toggle', keywords: 'edit update new reset login security account' },
         { title: 'Stay logged in',           section: 'Stay logged in', target: 'stay-logged-in',    keywords: 'remember me keep signed in login session 30 days stay' },
         { title: 'Customise the navigation bar', section: 'Customise app', href: 'customise.html',  keywords: 'bottom bar buttons reorder remove order menu tabs' },
+        { title: 'Dark mode and light mode', section: 'Customise app', href: 'customise.html', keywords: 'appearance theme dark light night colours match device system' },
         { title: 'Choose the start page',    section: 'Customise app', href: 'customise.html',       keywords: 'main page home open app startup log in' },
         { title: 'Freeze or unfreeze card',  section: 'Card settings', target: 'card-status-button', keywords: 'card status lock block pause' },
         { title: 'Report a lost or stolen card', section: 'My Card',   href: '../card/card.html',    keywords: 'lost stolen report block' },

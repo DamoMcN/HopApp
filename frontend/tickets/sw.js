@@ -8,7 +8,7 @@
 //
 // When the list of files changes, change VERSION so old copies are thrown away.
 
-const VERSION = 'hop-tickets-v1';
+const VERSION = 'hop-tickets-v2';
 
 const FILES = [
     'tickets.html',
@@ -18,7 +18,9 @@ const FILES = [
     '../shared/css/navbar.css',
     '../shared/js/qrcode.min.js',
     '../shared/js/menu.js',
-    '../shared/js/navbar.js'
+    '../shared/js/navbar.js',
+    '../shared/js/theme.js',
+    '../shared/css/dark.css'
 ];
 
 self.addEventListener('install', (event) => {
