@@ -1,10 +1,10 @@
 // Search in Settings (SCRUM-127).
-// Type a word (e.g. "freeze", "email", "top up") to see matching settings.
+// Typing a word (e.g. "freeze", "email", "top up") lists the matching settings.
 // Choosing a result scrolls to that setting and highlights it, or opens the
 // page where that setting lives.
 //
 // Kept in its own file so setting.js does not need to change.
-// To add a setting to the search, add an entry to SETTINGS below:
+// Each searchable setting is an entry in SETTINGS below, with either:
 //   target: the id of the element on this page to jump to, OR
 //   href:   another page to open (for settings that live elsewhere)
 
@@ -21,6 +21,7 @@
         { title: 'Change phone number',      section: 'User profile',  target: 'edit-phone', press: true, keywords: 'edit update new mobile telephone account details pencil' },
         { title: 'Change password',          section: 'User profile',  target: 'change-password-toggle', keywords: 'edit update new reset login security account' },
         { title: 'Stay logged in',           section: 'Stay logged in', target: 'stay-logged-in',    keywords: 'remember me keep signed in login session 30 days stay' },
+        { title: 'My location',            section: 'My location',   target: 'location-enabled',  keywords: 'gps turn off on map nearby stops privacy position where am i' },
         { title: 'Customise the navigation bar', section: 'Customise app', href: 'customise.html',  keywords: 'bottom bar buttons reorder remove order menu tabs' },
         { title: 'Dark mode and light mode', section: 'Customise app', href: 'customise.html', keywords: 'appearance theme dark light night colours match device system' },
         { title: 'Choose the start page',    section: 'Customise app', href: 'customise.html',       keywords: 'main page home open app startup log in' },

@@ -1,8 +1,6 @@
 <?php
-// The one place the database connection settings live.
-//
-// Every PHP endpoint in backend/auth/ calls hop_pdo(), so to change the host,
-// database name, user or password you only need to edit this file.
+// Database connection settings. The host, database name, user and password are defined here only,
+// and every PHP endpoint in backend/auth/ connects through hop_pdo().
 //
 // hop_pdo() throws a PDOException if it can't connect. Each endpoint catches
 // that and replies with a friendly JSON error (nothing technical is shown to

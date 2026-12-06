@@ -30,13 +30,20 @@
 :root[data-theme="dark"] .settings-select,
 :root[data-theme="dark"] .settings-search input,
 :root[data-theme="dark"] .date-input,
+:root[data-theme="dark"] .when-field input,
 :root[data-theme="dark"] .when-field select,
+:root[data-theme="dark"] .builder-field input,
 :root[data-theme="dark"] .builder-field select,
 :root[data-theme="dark"] .pax select,
 :root[data-theme="dark"] .route-ticket-row select {
     color: var(--text-main);
     background-color: var(--dark-panel);
     border-color: var(--dark-line);
+}
+
+/* The date box's own calendar pop-up and icon follow dark mode too */
+:root[data-theme="dark"] input[type="date"] {
+    color-scheme: dark;
 }
 
 :root[data-theme="dark"] .auth-container,
@@ -76,8 +83,10 @@
 :root[data-theme="dark"] .nearby-item,
 :root[data-theme="dark"] .option-card,
 :root[data-theme="dark"] .pill-btn,
+:root[data-theme="dark"] .fav-row,
 :root[data-theme="dark"] dialog.loc-dialog,
-:root[data-theme="dark"] .field input[type="text"]:focus {
+:root[data-theme="dark"] .field input[type="text"]:focus,
+:root[data-theme="dark"] .field select:focus {
     color: var(--text-main);
     background-color: var(--dark-panel);
     border-color: var(--dark-line);
@@ -103,6 +112,12 @@
 :root[data-theme="dark"] .sheet-handle {
     color: var(--text-main);
     background: var(--dark-soft);
+}
+
+/* "Saved" state of the Save stop button in a stop popup (was pale yellow) */
+:root[data-theme="dark"] .popup-fav[aria-pressed="true"] {
+    color: #f3d3ad;
+    background: #3b2b1b;
 }
 
 :root[data-theme="dark"] .live-status {

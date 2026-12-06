@@ -1,6 +1,6 @@
 // Journey planning for the Hop map. Plain logic with no page code, so it can be tested in Node.
 //
-//   planJourneys(...)   which buses go from where you are to where you are going
+//   planJourneys(...)   which buses go from the start point to the destination
 //   applyLive(...)      adds waiting time and delays from the live arrivals
 //   annotate(...)       flags late buses and says when another bus would be quicker
 //
@@ -173,7 +173,7 @@
             const data = arrivalsByStop && arrivalsByStop[opt.fromStop.id];
             if (!data || !Array.isArray(data.arrivals)) return;
 
-            // you can't catch a bus that leaves before you have walked to the stop
+            // a bus that leaves before the walk to the stop is finished can't be caught
             const catchable = nowSeconds + opt.walkToMin * 60 - 30;
             const ids = new Set(opt.routeIds);
             const next = data.arrivals

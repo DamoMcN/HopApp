@@ -43,7 +43,7 @@ async function openMap(page, { arrivals = () => [], saved, hidden = false } = {}
   return state;
 }
 
-// Opens the map's own stop card for a stop, the same card you get by tapping it
+// Opens the map's own stop card for a stop, the same card that appears when a stop is tapped
 async function openStopCard(page, stopId = STOP.id) {
   await page.evaluate(() => map.closePopup());
   await expect(page.locator('.bus-alert-form')).toHaveCount(0);   // the old card fades out first

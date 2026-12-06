@@ -1,5 +1,6 @@
--- Run once in phpMyAdmin (database: hop_app_db) so people can save favourite routes and stops.
--- The same table is already included in hop_app_db.sql for fresh installs.
+-- Favourites: adds the favourites table behind the Favourites list on the map, so a
+-- user can save routes and stops. Teammates with an existing database run this once;
+-- fresh installs from hop_app_db.sql already include it.
 
 -- One row per saved route or stop.
 --   fav_type  'route' or 'stop'

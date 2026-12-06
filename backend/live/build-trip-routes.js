@@ -5,7 +5,7 @@
 //
 //   node build-trip-routes.js path/to/trips.txt
 //
-// Run it again whenever the GTFS data changes, then commit trip-routes.json.
+// Needs regenerating whenever the GTFS data changes; the output, trip-routes.json, is committed.
 
 const fs = require('fs');
 const path = require('path');

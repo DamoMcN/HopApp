@@ -14,7 +14,7 @@
 (function () {
     const DATA = '../map/data/';
 
-    // Same Esri tiles as map.js (CONFIG.TILE_URL). Change both together.
+    // Same Esri tiles as map.js (CONFIG.TILE_URL); the two must stay in step.
     const TILE_URL = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}';
     const IRELAND = { south: 51.3, north: 55.5, west: -10.7, east: -5.3 };
 

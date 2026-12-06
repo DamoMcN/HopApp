@@ -1,5 +1,5 @@
 // Database tests: the real PHP on WAMP with a separate MySQL test database.
-// Run with: npm run test:db   (WAMP must be running)
+// Started with npm run test:db, which needs WAMP to be running.
 // They are kept apart from the normal tests (npm test), which need no PHP or MySQL,
 // so GitHub Actions only runs the normal ones.
 

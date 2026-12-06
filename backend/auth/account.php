@@ -1,5 +1,5 @@
 <?php
-// Change your own account details from Settings: name, email, phone number or password.
+// Changes the logged-in user's account details from Settings: name, email, phone number or password.
 //
 // POST JSON (Content-Type: application/json) with one "action":
 //   { "action": "name",     "first_name": "...", "last_name": "..." }
@@ -42,7 +42,7 @@ if (!isset($_SESSION['email'])) {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     fail('Invalid request.', null, 'bad_request', 405);
 }
-// JSON only: a plain form on another website can't send this, so it can't change details for you
+// JSON only: a plain form on another website can't send this, so another site can't change a user's details
 if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') !== 0) {
     fail('Invalid request.', null, 'bad_request', 415);
 }

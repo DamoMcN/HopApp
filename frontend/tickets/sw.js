@@ -6,7 +6,7 @@
 // The backend (ticket.php and the rest) is never stored here: the tickets themselves are kept by
 // tickets.js, and only the ones the server last sent.
 //
-// When the list of files changes, change VERSION so old copies are thrown away.
+// VERSION is changed whenever the list of files changes, so old copies are thrown away.
 
 const VERSION = 'hop-tickets-v2';
 

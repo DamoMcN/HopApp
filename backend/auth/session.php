@@ -1,4 +1,6 @@
 <?php
+// Reports whether the user is logged in and, if so, returns the account and card details the pages
+// need: name, card type and number, card status, expiry and the current balance.
 require_once __DIR__ . '/../session_boot.php';
 hop_session_start();
 header('Content-Type: application/json');

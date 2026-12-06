@@ -1,5 +1,5 @@
 // After the database tests: point the PHP back at the real database.
-// The hop_app_test database is kept, so you can look at it in phpMyAdmin.
+// The hop_app_test database is kept, so it can be inspected in phpMyAdmin.
 
 const fs = require('fs');
 const { LOCAL_CONFIG, LOCAL_CONFIG_MARK } = require('./db');

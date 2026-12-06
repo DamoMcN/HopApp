@@ -1,4 +1,7 @@
 <?php
+// The logged-in user's latest 50 transactions (top ups and ticket purchases), newest first.
+//
+//   GET -> { logged_in, transactions: [{ id, type, direction: "in" | "out", amount, route, created_at }] }
 require_once __DIR__ . '/../session_boot.php';
 hop_session_start();
 header('Content-Type: application/json');

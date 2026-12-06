@@ -1,5 +1,6 @@
--- Each person's own bottom bar (navbar_layout, a JSON list of page ids) and start page (default_tab).
--- Only needed if your database was made before the `settings` table was added. Safe to run more than once.
+-- Navigation settings: adds the settings table that holds each user's bottom bar
+-- (navbar_layout, a JSON list of page ids) and start page (default_tab). Teammates with
+-- a database from before this table existed run this once (safe to repeat).
 
 CREATE TABLE IF NOT EXISTS `settings` (
   `user_id` int NOT NULL,

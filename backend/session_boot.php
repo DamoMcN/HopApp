@@ -6,7 +6,7 @@
 // the cookie logs them back in. Only a hash of its secret is kept in the login_tokens table, so a
 // copy of the database can't be used to log in. Logging out or turning Stay logged in off deletes it.
 //
-// Endpoints call hop_session_start() where they used to call session_start().
+// Endpoints call hop_session_start() in place of session_start().
 
 require_once __DIR__ . '/db_connect.php';
 

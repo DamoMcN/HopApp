@@ -1,7 +1,7 @@
 /* Bus map page. Builds on shared/css/main.css and navbar.css */
 
 .map-page {
-    /* Colours used on the map. map.js reads these, so change them here only. */
+    /* Colours used on the map. map.js reads these, so they are defined here only. */
     --route: #5a3d91;            /* Hop purple, used for the app's own controls */
     /* Bus company colours, kept different from Hop's purple because the operators are separate */
     --route-public: #008559;     /* TFI / public routes and regular stops */
@@ -9,7 +9,7 @@
     --stop-from: #0055ff;        /* blue, so it stands out on green routes */
     --stop-to: var(--negative);
     --bus: #f08a24;              /* live buses */
-    --you: #2563eb;              /* your own location */
+    --you: #2563eb;              /* the person's own location */
     --stop-accessible: #9b5de5;  /* wheelchair accessible stops: bright violet, easy to tell from green routes */
     --map-water: #d9c8f0;
 
@@ -868,7 +868,7 @@ body.map-page {
     cursor: not-allowed;
 }
 
-/* The blue dot for you */
+/* The blue dot for the person's own position */
 .you-marker {
     background: none;
     border: none;
@@ -900,7 +900,7 @@ body.map-page {
     animation: bus-pulse 1.8s ease-out infinite;
 }
 
-/* Stops near you (Route view) */
+/* Stops near the person (Route view) */
 .nearby {
     padding: 0 0.8rem;
     background: var(--surface-color);

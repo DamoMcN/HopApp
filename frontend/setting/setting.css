@@ -346,7 +346,7 @@ a.settings-button:focus-visible {
     font-size: 0.9rem;
 }
 
-/* The panel you jumped to flashes for a moment */
+/* The panel that was jumped to flashes for a moment */
 .settings-panel.search-highlight { animation: search-flash 1.6s ease-out; }
 
 @keyframes search-flash {

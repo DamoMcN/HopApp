@@ -486,7 +486,7 @@ async function handleLogin(event) {
     button.innerText = 'Log In';
 }
 
-// "Forgot your password?" isn't built yet, so say so instead of showing a developer alert
+// "Forgot your password?" isn't built yet, so a notice says so instead of showing a developer alert
 function forgotPassword(event) {
     event.preventDefault();
     showNotice({
