@@ -1,5 +1,6 @@
--- Migration (hop_app_db): enables top ups.
--- The same changes are already included in hop_app_db.sql for fresh installs.
+-- Top ups: adds saved_cards and a unique payment id on transactions so the Top up page
+-- works and the same payment can't be credited twice. Teammates with an existing
+-- database run this once; fresh installs from hop_app_db.sql already include it.
 
 -- 1. Saved cards: brand + last 4 only. Never store full card numbers.
 CREATE TABLE IF NOT EXISTS `saved_cards` (

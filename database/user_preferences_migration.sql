@@ -1,4 +1,6 @@
--- Migration (hop_app_db): stores each account's automatic top-up preferences and selected saved card.
+-- User preferences: adds the user_preferences table holding each account's automatic
+-- top-up preferences and selected saved card. Teammates with an existing database run
+-- this once; fresh installs from hop_app_db.sql already include it.
 CREATE TABLE IF NOT EXISTS `user_preferences` (
   `user_id` int NOT NULL,
   `auto_top_up_enabled` tinyint(1) NOT NULL DEFAULT 0,

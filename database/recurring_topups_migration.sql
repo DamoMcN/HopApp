@@ -1,5 +1,6 @@
--- Migration (hop_app_db): recurring top ups.
--- The same table is already included in hop_app_db.sql for fresh installs.
+-- Recurring top ups: adds the recurring_topups table used by the automatic top-up
+-- options in Settings. Teammates with an existing database run this once; fresh
+-- installs from hop_app_db.sql already include it.
 
 -- One recurring top up per user.
 --   amount         added every time (EUR)

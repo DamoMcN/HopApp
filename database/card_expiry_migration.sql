@@ -1,5 +1,6 @@
--- Migration (hop_app_db): adds card expiry dates.
--- The same column is already included in hop_app_db.sql for fresh installs.
+-- Card expiry: adds users.card_expiry so each card shows an expiry date and the app
+-- can tell when a card has run out. Teammates with an existing database run this once;
+-- fresh installs from hop_app_db.sql already include the column.
 --
 -- Rule: a card is valid for exactly one year from the day it was created.
 -- New sign-ups get their date automatically (see backend/auth/signup.php).
