@@ -21,6 +21,7 @@
         { title: 'Change phone number',      section: 'User profile',  target: 'edit-phone', press: true, keywords: 'edit update new mobile telephone account details pencil' },
         { title: 'Change password',          section: 'User profile',  target: 'change-password-toggle', keywords: 'edit update new reset login security account' },
         { title: 'Stay logged in',           section: 'Stay logged in', target: 'stay-logged-in',    keywords: 'remember me keep signed in login session 30 days stay' },
+        { title: 'My location',            section: 'My location',   target: 'location-enabled',  keywords: 'gps turn off on map nearby stops privacy position where am i' },
         { title: 'Customise the navigation bar', section: 'Customise app', href: 'customise.html',  keywords: 'bottom bar buttons reorder remove order menu tabs' },
         { title: 'Dark mode and light mode', section: 'Customise app', href: 'customise.html', keywords: 'appearance theme dark light night colours match device system' },
         { title: 'Choose the start page',    section: 'Customise app', href: 'customise.html',       keywords: 'main page home open app startup log in' },
