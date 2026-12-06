@@ -828,7 +828,7 @@ async function saveTicketImage() {
         saveStatus('Ticket image ready. If it isn\'t in your Downloads folder, use Download image. ' +
             ' Anyone with this picture can use the ticket, so keep it to yourself.');
     } catch (error) {
-        console.error('Could not save the ticket image:', error);
+        console.error('Could not generate the ticket image:', error);
         saveStatus("The ticket image couldn't be saved. Please try again.");
     } finally {
         $('qr-save').disabled = false;
