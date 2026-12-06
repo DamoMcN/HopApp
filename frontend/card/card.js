@@ -242,9 +242,9 @@ card.addEventListener('pointermove', (e) => {
 
 card.addEventListener('pointerup', (e) => {
     if (e.pointerType === 'mouse') return;
-    // A tap (no drag) straightens the card. A drag leaves it tilted.
-    // To straighten on release instead, change this to: straighten();
-    if (!dragged) straighten();
+    // Letting go of the card, after a tap or a drag, springs it back to flat.
+    // (dragged stays as it is so the click handler below still ignores a drag.)
+    straighten();
 });
 
 card.addEventListener('pointercancel', straighten);
