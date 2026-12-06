@@ -1,5 +1,4 @@
--- Run once in phpMyAdmin after selecting the hop_app_db database.
--- This stores each account's automatic top-up preferences and selected saved card.
+-- Migration (hop_app_db): stores each account's automatic top-up preferences and selected saved card.
 CREATE TABLE IF NOT EXISTS `user_preferences` (
   `user_id` int NOT NULL,
   `auto_top_up_enabled` tinyint(1) NOT NULL DEFAULT 0,

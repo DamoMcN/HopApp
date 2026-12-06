@@ -1,10 +1,10 @@
 // Search in Settings (SCRUM-127).
-// Type a word (e.g. "freeze", "email", "top up") to see matching settings.
+// Typing a word (e.g. "freeze", "email", "top up") lists the matching settings.
 // Choosing a result scrolls to that setting and highlights it, or opens the
 // page where that setting lives.
 //
 // Kept in its own file so setting.js does not need to change.
-// To add a setting to the search, add an entry to SETTINGS below:
+// Each searchable setting is an entry in SETTINGS below, with either:
 //   target: the id of the element on this page to jump to, OR
 //   href:   another page to open (for settings that live elsewhere)
 

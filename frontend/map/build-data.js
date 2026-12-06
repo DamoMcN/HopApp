@@ -6,7 +6,7 @@
 // Writes data/index.json       every route's details + stop lists (loaded first, small)
 //        data/geo-<region>.json  the route lines for one region (loaded when needed)
 //
-// Run it again whenever routes.geojson changes. The output folder is git-ignored.
+// Needs re-running whenever routes.geojson changes. The output folder is git-ignored.
 
 const fs = require('fs');
 const path = require('path');

@@ -83,7 +83,7 @@
 }
 
 /* The filled part of the ring. Its length is set from topup.js (stroke-dasharray
-   attribute), so don't set stroke-dasharray here: CSS would override it. */
+   attribute), so stroke-dasharray is deliberately not set here: CSS would override it. */
 .dial-arc {
     fill: none;
     stroke: var(--card-ink);

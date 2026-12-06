@@ -1,4 +1,6 @@
 <?php
+// Logs a user in from the login form (POST user_email and user_password) and starts their session.
+// Replies { success, message, code }.
 session_start();
 header('Content-Type: application/json');
 

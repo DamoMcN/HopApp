@@ -1,4 +1,4 @@
--- Run once in phpMyAdmin (database: hop_app_db) to enable recurring top ups.
+-- Migration (hop_app_db): recurring top ups.
 -- The same table is already included in hop_app_db.sql for fresh installs.
 
 -- One recurring top up per user.

@@ -1,4 +1,4 @@
--- Run once in phpMyAdmin (database: hop_app_db) to add card expiry dates.
+-- Migration (hop_app_db): adds card expiry dates.
 -- The same column is already included in hop_app_db.sql for fresh installs.
 --
 -- Rule: a card is valid for exactly one year from the day it was created.

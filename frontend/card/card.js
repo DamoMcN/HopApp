@@ -304,7 +304,7 @@ function menuItem(label, onClick, danger) {
     return btn;
 }
 
-// To add another action later, add a menuItem(...) to the list below.
+// The drop-down is built from the menuItem(...) entries in the list below.
 function buildCardMenu() {
     cardMenu.innerHTML = '';
 

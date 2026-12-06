@@ -1,6 +1,6 @@
 const { test, expect } = require('@playwright/test');
 
-// Change name, email, phone number or password in Settings (frontend/setting/account.js).
+// Tests changing the name, email, phone number or password in Settings (frontend/setting/account.js).
 // The PHP backend is faked: tests-db/account.db.spec.js checks the real backend/auth/account.php.
 
 const ME = { logged_in: true, user_id: 7, f_name: 'Test', l_name: 'User', email: 'test@example.com',

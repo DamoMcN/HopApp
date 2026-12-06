@@ -9,7 +9,7 @@ module.exports = async () => {
     throw new Error(`HOP_TEST_DB must be a separate database, not "${TEST_DB}".`);
   }
 
-  // Never overwrite a db_config.local.php someone made by hand
+  // A db_config.local.php made by hand is never overwritten
   if (fs.existsSync(LOCAL_CONFIG) && !fs.readFileSync(LOCAL_CONFIG, 'utf8').includes(LOCAL_CONFIG_MARK)) {
     throw new Error('backend/db_config.local.php already exists and was not made by the tests. ' +
       'Move it away before running npm run test:db.');

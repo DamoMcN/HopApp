@@ -1,4 +1,4 @@
--- Run once in phpMyAdmin (database: hop_app_db) so people can save favourite routes and stops.
+-- Migration (hop_app_db): saved favourite routes and stops.
 -- The same table is already included in hop_app_db.sql for fresh installs.
 
 -- One row per saved route or stop.

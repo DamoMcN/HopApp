@@ -1,4 +1,4 @@
--- Run once in phpMyAdmin (database: hop_app_db) to enable top ups.
+-- Migration (hop_app_db): enables top ups.
 -- The same changes are already included in hop_app_db.sql for fresh installs.
 
 -- 1. Saved cards: brand + last 4 only. Never store full card numbers.

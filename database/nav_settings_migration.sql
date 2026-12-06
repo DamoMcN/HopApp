@@ -1,5 +1,5 @@
 -- Each person's own bottom bar (navbar_layout, a JSON list of page ids) and start page (default_tab).
--- Only needed if your database was made before the `settings` table was added. Safe to run more than once.
+-- Only needed for databases created before the `settings` table was added. Safe to run more than once.
 
 CREATE TABLE IF NOT EXISTS `settings` (
   `user_id` int NOT NULL,

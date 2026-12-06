@@ -2,11 +2,11 @@
 // Uses Leaflet (loaded in map.html).
 
 // =========================================
-//  Settings you might want to change
+//  Configuration
 // =========================================
 
-// If the live bus file is hosted online (for example on Azure), put its address here, such as
-// 'https://hop-live.azurewebsites.net/vehicles.php'. Leave it empty to use the copy on your own WAMP.
+// The address of the live bus file when it is hosted online (for example on Azure), such as
+// 'https://hop-live.azurewebsites.net/vehicles.php'. Empty means the copy on the local WAMP is used.
 const HOSTED_LIVE_URL = 'https://hopapp.onrender.com/api/vehicles';
 
 const CONFIG = {
@@ -16,11 +16,11 @@ const CONFIG = {
     GEO_URL: 'data/geo-',
 
     // Wheelchair access for stops (from the NTA PTIMS survey, via import-ptims.js) and for stops and
-    // routes checked by hand, on top of what the timetable data says. Optional: the map works without it. Format and how to fill it in: see "Accessible stops and routes" in the README.
+    // routes checked by hand, on top of what the timetable data says. Optional: the map works without it. The format is described under "Accessible stops and routes" in the README.
     ACCESS_URL: 'data/accessibility.json',
 
     // Live buses come from backend/live/vehicles.php, which runs on WAMP with the rest of the PHP.
-    // (The optional Node version, backend/live/server.js, works too: set this to 'http://localhost:3000/api/vehicles'.)
+    // (The optional Node version, backend/live/server.js, works too when this points to 'http://localhost:3000/api/vehicles'.)
     // The map still works without live buses.
     LIVE_URL: HOSTED_LIVE_URL || '../../backend/live/vehicles.php',
     LIVE_REFRESH_MS: 30000,
@@ -33,8 +33,8 @@ const CONFIG = {
     TILE_URL: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
     TILE_ATTRIBUTION: 'Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ',
 
-    // Place search (Photon, built on OpenStreetMap). What you type is sent to this service.
-    // Set to '' to search only bus stops and routes.
+    // Place search (Photon, built on OpenStreetMap). What the person types is sent to this service.
+    // An empty string limits search to bus stops and routes.
     PLACES_URL: 'https://photon.komoot.io/api/',
     PLACES_BBOX: '-10.7,51.3,-5.3,55.5',   // west,south,east,north: the island of Ireland
 
@@ -202,7 +202,7 @@ sheetToggle.addEventListener('click', () => {
 });
 
 // Dragging the map tucks the sheet away so there is room to move around.
-// Tap the handle to bring it back.
+// The handle brings it back.
 map.on('dragstart', () => {
     if (sheet.classList.contains('is-collapsed')) return;
     sheet.classList.add('is-collapsed');
@@ -456,7 +456,7 @@ async function fetchLiveBuses() {
         const buses = await response.json();
         if (!Array.isArray(buses)) throw new Error('Unexpected reply');
 
-        // The person may have picked a different route (or a newer request started) while we waited
+        // The person may have picked a different route (or a newer request started) while it waited
         if (liveController !== controller || !activeRoute || activeRoute.properties.route_id !== routeId) return;
 
         busesLayer.clearLayers();
@@ -628,7 +628,7 @@ function segmentLatLngs(feature, fromPos, toPos) {
 }
 
 // =========================================
-//  Stop card: what you see when you tap a stop
+//  Stop card: shown when a stop is tapped
 //  Shows the buses that serve it and, when the live server has them, the next arrivals.
 // =========================================
 
@@ -1250,8 +1250,8 @@ function initLocation() {
 
 // =========================================
 //  Search bar and journeys
-//  One search bar finds places, bus stops and routes. A stop or place becomes your destination, and
-//  the panel lists the buses that get you there from where you are (or where you say you are).
+//  One search bar finds places, bus stops and routes. A stop or place becomes the destination, and
+//  the panel lists the buses that get there from the current location (or a chosen starting point).
 //  A route number just shows that route and its live buses.
 // =========================================
 
@@ -1551,7 +1551,7 @@ function setOrigin(origin) {
     runPlan();
 }
 
-// ---------- Where are you starting from? ----------
+// ---------- Choosing the starting point ----------
 
 function updatePoints() {
     const origin = trip.origin;
@@ -1611,7 +1611,7 @@ document.addEventListener('keydown', (event) => {
     }
 });
 
-// Called whenever your position is found, lost or changes
+// Called whenever the person's position is found, lost or changes
 function onLocationChanged() {
     if (!trip.dest || currentView !== 'journey') return;
     const have = locActive() && loc.fix;
@@ -1649,7 +1649,7 @@ async function runPlan() {
         return;
     }
 
-    // With the accessible filter on, you can only get on and off at accessible stops
+    // With the accessible filter on, buses can only be boarded and left at accessible stops
     const pool = usableStops();
     const access = accessibleOnly();
     const stopsWord = access ? 'wheelchair accessible bus stops' : 'bus stops';
@@ -1957,7 +1957,7 @@ function redrawJourney(fit) {
     const opt = options.find((o) => o.key === chosenKey);
     if (!opt) return;
 
-    // The chosen bus: the whole line softly, the part you ride strongly
+    // The chosen bus: the whole line softly, the part that is ridden strongly
     const color = isCitylink(opt.feature) ? COLORS.citylink : COLORS.route;
     if (opt.feature.geometry) {
         L.geoJSON(opt.feature, { style: { color: color, weight: 5, opacity: 0.3 } }).addTo(journeyLayer);
@@ -1981,7 +1981,7 @@ function redrawJourney(fit) {
 
 // ---------- One route, picked from the search ----------
 
-// The stops of the shown route in two lists, to choose where you get on and off
+// The stops of the shown route in two lists, to choose where to get on and off
 function setupRouteTicket(feature, stops) {
     const box = $('route-ticket');
     if (stops.length < 2) { box.hidden = true; return; }

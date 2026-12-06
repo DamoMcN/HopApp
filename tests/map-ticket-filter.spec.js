@@ -27,7 +27,7 @@ async function openMap(page, { arrivals = () => [] } = {}) {
 const routeIdFor = (page, number) =>
   page.evaluate((n) => allRoutes.find(f => String(f.properties.short_name) === n).properties.route_id, number);
 
-// Opens the map's own stop card, the same card you get by tapping a stop
+// Opens the map's own stop card, the same card that appears when a stop is tapped
 async function openStopCard(page, stopId) {
   await page.evaluate((id) => {
     const stop = stopIndex.get(id);

@@ -1,4 +1,4 @@
--- Date and time the ticket is for (SCRUM-120). Run once on an existing database.
+-- Date and time the ticket is for (SCRUM-120). For existing databases.
 -- Stored as Irish local time. A ticket is valid for 90 minutes from this time.
 
 ALTER TABLE `tickets`

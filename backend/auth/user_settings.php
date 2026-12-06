@@ -1,4 +1,11 @@
 <?php
+// Automatic top-up preferences for the logged-in user.
+//
+//   GET   -> { logged_in, configured, settings: { auto_top_up_enabled, auto_top_up_amount_eur, auto_top_up_card_id } }
+//   POST  { auto_top_up_enabled, auto_top_up_amount_eur, auto_top_up_card_id } -> saves them
+//
+// The amount is a multiple of 5 from EUR 5 to EUR 100, and the card has to be one of the user's saved
+// cards. Automatic top up can only be switched on once a card is chosen.
 require_once __DIR__ . '/../session_boot.php';
 hop_session_start();
 header('Content-Type: application/json');
@@ -33,6 +40,7 @@ if ($method === 'POST') {
 require_once __DIR__ . '/../db_connect.php';
 try {
     $pdo = hop_pdo();
+    // The user always comes from the session, never from the request.
     $userQuery = $pdo->prepare('SELECT user_id FROM users WHERE email = ?');
     $userQuery->execute([$_SESSION['email']]);
     $userId = $userQuery->fetchColumn();
@@ -42,6 +50,7 @@ try {
     }
     $userId = (int) $userId;
 
+    // GET: the saved preferences, or the defaults when none have been saved yet
     if ($method === 'GET') {
         $query = $pdo->prepare(
             'SELECT auto_top_up_enabled, auto_top_up_amount_eur, auto_top_up_card_id
@@ -61,6 +70,7 @@ try {
         ]);
     }
 
+    // POST: check the choice, then save it (one row per user)
     $enabled = $input['auto_top_up_enabled'] ?? false;
     $amount = filter_var($input['auto_top_up_amount_eur'] ?? null, FILTER_VALIDATE_INT);
     $cardId = $input['auto_top_up_card_id'] ?? null;

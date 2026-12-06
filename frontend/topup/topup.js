@@ -15,8 +15,8 @@ const state = {
     cards: [],
     mode: 'mock',
     busy: false,
-    // One key per top up attempt. If a request fails or the connection drops we
-    // keep the same key for the retry, so the server can't credit the money twice.
+    // One key per top up attempt. If a request fails or the connection drops, the
+    // same key is kept for the retry, so the server can't credit the money twice.
     pendingKey: null
 };
 

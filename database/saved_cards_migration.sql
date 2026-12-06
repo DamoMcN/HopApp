@@ -1,4 +1,4 @@
--- Run once in phpMyAdmin (database: hop_app_db) so people can save their own card.
+-- Migration (hop_app_db): lets people save their own card.
 -- The same columns are already included in hop_app_db.sql for fresh installs.
 -- Only brand, last 4 digits and expiry are stored. The full number and CVC never are.
 

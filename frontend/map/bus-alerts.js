@@ -1,4 +1,4 @@
-// Bus alerts: an add-on for the bus map. Tells you when a bus is close to your stop,
+// Bus alerts: an add-on for the bus map. Tells the person when a bus is close to their stop,
 // and when it is running late.
 //
 // It is kept apart from map.js on purpose, so map.js does not need to change. It only needs:
@@ -8,7 +8,7 @@
 //
 // It reads the same /api/stop-times data as the stop card ("Next buses"). That only exists on the
 // hosted Node live server, so with the PHP live server (or before the new server is deployed)
-// the alerts say live times are not available. Nothing is sent anywhere: the alerts you set are
+// the alerts say live times are not available. Nothing is sent anywhere: the alerts that are set are
 // kept in this browser only, and they only work while the map page is open.
 
 (function () {
@@ -37,7 +37,7 @@
         return el;
     };
 
-    // Our own styles, so map.html only needs the one script line
+    // Its own styles, so map.html only needs the one script line
     const css = document.createElement('link');
     css.rel = 'stylesheet';
     css.href = 'bus-alerts.css';
