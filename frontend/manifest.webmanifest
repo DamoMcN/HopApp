@@ -1,0 +1,15 @@
+{
+  "name": "Hop App",
+  "short_name": "Hop",
+  "description": "Hop card, tickets and live bus map.",
+  "start_url": "auth/index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c7aeef",
+  "theme_color": "#c7aeef",
+  "icons": [
+    { "src": "shared/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "shared/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "shared/img/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
