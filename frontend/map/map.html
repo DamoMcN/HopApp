@@ -81,7 +81,7 @@
 
             <div class="sheet-body" id="sheet-body">
                 <div class="sheet-scroll">
-                  <!-- Saved routes and stops (map.js, backend/auth/favourites.php). Shown above everything else when you are logged in. -->
+                  <!-- Saved routes and stops (map.js, backend/auth/favourites.php). Shown above everything else when the user is logged in. -->
                   <section class="fav-card" id="fav-card" aria-labelledby="fav-title" hidden>
                       <h2 class="fav-title" id="fav-title">Favourite routes</h2>
                       <p class="fav-note" id="fav-note"></p>
@@ -107,7 +107,7 @@
                     <button type="button" id="location-off" class="link-btn location-off" hidden>Turn off my location</button>
                   </div>
 
-                  <!-- A destination is chosen: where you are, and the buses that get you there -->
+                  <!-- A destination is chosen: the current location and the buses that go to it -->
                   <div id="view-journey" hidden>
                     <div class="journey-points">
                         <div class="journey-point">
@@ -160,7 +160,7 @@
                         </button>
                     </div>
 
-                    <!-- Pick the stops you ride between and take the journey to the tickets page -->
+                    <!-- Choose the stops to ride between and send the journey to the tickets page -->
                     <details class="route-ticket" id="route-ticket" hidden>
                         <summary class="route-ticket-title">Get a ticket on this route</summary>
                         <div class="route-ticket-row">

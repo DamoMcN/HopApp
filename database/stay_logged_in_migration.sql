@@ -1,7 +1,7 @@
--- Stay logged in: lets a person stay logged in on a device for 30 days.
--- Run this once on a database made before this feature (phpMyAdmin > the database > SQL, or Import).
--- A database made from the current hop_app_db.sql already has both parts.
--- The settings table comes from nav_settings_migration.sql, so run that first if it is missing.
+-- Stay logged in: adds the settings.stay_logged_in flag and the login_tokens table so a
+-- user can remain logged in on a device for 30 days. Teammates with an older database
+-- run this once; fresh installs from hop_app_db.sql already include both parts.
+-- Requires nav_settings_migration.sql to have been applied first (it creates settings).
 
 ALTER TABLE `settings`
   ADD COLUMN `stay_logged_in` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'Keep this person logged in on their devices for 30 days.';

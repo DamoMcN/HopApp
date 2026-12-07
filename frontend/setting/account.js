@@ -1,4 +1,4 @@
-// Change your name, email, phone number or password from Settings (User profile).
+// Changes the user's name, email, phone number or password from Settings (User profile).
 // The pencil next to Name, Email and Phone opens a small form under that row.
 // Talks to backend/auth/account.php. The server checks everything again, so the
 // checks here are only there to give a quicker, clearer message.

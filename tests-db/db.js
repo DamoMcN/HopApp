@@ -1,7 +1,7 @@
 // Shared settings and helpers for the database tests (npm run test:db).
 //
 // These tests call the real PHP on WAMP, which uses a separate MySQL database
-// (hop_app_test by default), so your real hop_app_db data is never touched.
+// (hop_app_test by default), so the real hop_app_db data is never touched.
 // Every setting can be changed with an environment variable:
 //
 //   HOP_APP_URL   where WAMP serves this folder   (default: worked out from the folder, e.g.

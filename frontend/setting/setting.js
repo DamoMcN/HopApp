@@ -1,3 +1,6 @@
+// Settings page: shows the card status and the automatic top-up options, and saves changes to them.
+// Card status goes through card_status.php; saved cards and top-up options through topup.php and user_settings.php.
+
 const SESSION_API = '../../backend/auth/session.php';
 const TOPUP_API = '../../backend/auth/topup.php';
 const USER_SETTINGS_API = '../../backend/auth/user_settings.php';
@@ -25,6 +28,7 @@ function showAutoTopUpMessage(text, kind = '') {
     message.className = 'settings-message' + (kind ? ' ' + kind : '');
 }
 
+// Shows the card status and sets the freeze / unfreeze button to match it
 function renderCardStatus(status) {
     currentCardStatus = status || 'active';
     settingEl('card-status').textContent = currentCardStatus.replaceAll('_', ' ');
@@ -39,6 +43,7 @@ function renderCardStatus(status) {
     }
 }
 
+// Fills the saved card and amount lists and applies the saved automatic top-up options
 async function loadTopUpSettings() {
     const response = await fetch(TOPUP_API, { cache: 'no-store' });
     const data = await response.json();
@@ -132,6 +137,7 @@ async function loadTopUpSettings() {
     }
 }
 
+// Saves the automatic top-up choices to the account
 async function saveUserPreferences(showSuccess = true) {
     if (settingsUserId === null) return false;
     if (!userSettingsAvailable) {
@@ -165,6 +171,7 @@ async function saveUserPreferences(showSuccess = true) {
     }
 }
 
+// Checks the user is logged in, then fills in the profile details, card status and top-up options
 async function loadSettings() {
     try {
         const response = await fetch(SESSION_API, { cache: 'no-store' });
@@ -189,6 +196,7 @@ async function loadSettings() {
     }
 }
 
+// Freezes or unfreezes the card
 settingEl('card-status-button').addEventListener('click', async () => {
     const action = currentCardStatus === 'frozen' ? 'unfreeze' : 'freeze';
     settingEl('card-status-button').disabled = true;
@@ -212,6 +220,7 @@ settingEl('card-status-button').addEventListener('click', async () => {
     }
 });
 
+// Changing the saved card, the amount or the on/off switch is saved straight away
 settingEl('auto-topup-card').addEventListener('change', (event) => {
     if (settingsUserId === null) return;
     saveUserPreferences();

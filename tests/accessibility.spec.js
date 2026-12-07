@@ -137,7 +137,7 @@ test('A chosen stop that is not accessible is cleared', async ({ page }) => {
   await pickStop(page, 'origin-input', 'Salthill Prom');
   await expect(page.locator('.option-card').first()).toBeVisible();
 
-  // The starting point is not accessible: it is cleared and you are asked again
+  // The starting point is not accessible: it is cleared and the person is asked again
   await accessBox(page).check();
   await expect(page.locator('#map-message')).toContainText("Salthill Prom isn't marked wheelchair accessible, so it was cleared.");
   await expect(page.locator('#origin-prompt')).toBeVisible();

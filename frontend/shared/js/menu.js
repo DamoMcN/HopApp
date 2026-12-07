@@ -1,10 +1,9 @@
 // Shared hamburger menu for all logged-in pages.
 //
-// Usage on a page:
-//   1. Put a <button id="menu-btn"> in the page header (see card.html)
-//   2. Include this script: <script src="../shared/js/menu.js"></script>
+// A page uses it by having a <button id="menu-btn"> in its header (see card.html) and loading
+// this script with <script src="../shared/js/menu.js"></script>.
 //
-// To add a menu item for every page at once, add it to MENU_ITEMS below.
+// The links shown on every page are listed in MENU_ITEMS below.
 // Help & Support and Log Out are added automatically (Log Out sits at the bottom).
 
 const MENU_ITEMS = [

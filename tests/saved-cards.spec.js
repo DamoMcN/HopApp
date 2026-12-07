@@ -1,7 +1,7 @@
 const { test, expect } = require('@playwright/test');
 
 // Saving a Payment Card. topup.php is faked with page.route, and every POST
-// is recorded so we can check exactly what would be sent to the server.
+// is recorded so exactly what would be sent to the server can be checked.
 
 async function openTopUp(page, cards = []) {
   const sent = [];

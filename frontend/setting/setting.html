@@ -161,6 +161,16 @@
             <p id="stay-message" class="settings-message" role="status" aria-live="polite"></p>
         </section>
 
+        <section class="settings-panel" aria-labelledby="location-heading">
+            <h2 id="location-heading">My location</h2>
+            <label class="auto-topup-option">
+                <input id="location-enabled" type="checkbox" disabled>
+                <span>Use my location on the map to show where I am and nearby stops</span>
+            </label>
+            <p class="settings-help" id="location-help">Your position stays in your browser and is never sent to our servers. If you turn this off, the map stops using your location straight away.</p>
+            <p id="location-message" class="settings-message" role="status" aria-live="polite"></p>
+        </section>
+
         <section class="settings-panel" aria-labelledby="card-heading">
             <h2 id="card-heading">Card settings</h2>
             <p class="settings-intro">Freeze your card temporarily. You can unfreeze it here later.</p>
@@ -192,6 +202,7 @@
     <script src="setting.js?v=20261112-profile-links"></script>
     <script src="account.js?v=20261128-pencils"></script>
     <script src="stay-logged-in.js?v=20261203-stay"></script>
-    <script src="settings-search.js?v=20261203-stay"></script>
+    <script src="location-setting.js?v=20261206-location"></script>
+    <script src="settings-search.js?v=20261206-location"></script>
 </body>
 </html>

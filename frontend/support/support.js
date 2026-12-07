@@ -1,6 +1,5 @@
-// FAQs are grouped into collapsible sections. To add a question, add an
-// { question, answer } to a section's items. To add a section, add a new
-// { id, title, items } (the id just has to be unique and have no spaces).
+// FAQs are grouped into collapsible sections. A question is an { question, answer } in a section's
+// items; a section is { id, title, items } (the id is unique and has no spaces).
 const faqSections = [
   {
     id: "account",
@@ -133,7 +132,7 @@ function makeChevron() {
   return chevron;
 }
 
-// A panel that slides open and closed. Put the content in the returned "inner".
+// A panel that slides open and closed. Its content goes in the returned "inner" element.
 function makePanel(id) {
   const panel = document.createElement("div");
   panel.className = "faq-panel";
@@ -257,7 +256,7 @@ function filterQuestions() {
 
 // ---------- Contact Support (flips to its own page) ----------
 
-// Support contact details. Leave a value empty ("") if it isn't available.
+// Support contact details. A value is left empty ("") when it isn't available.
 const SUPPORT_CONTACT = {
   phone: "+353 1 234 5678",
   email: "support@hopapp.ie"

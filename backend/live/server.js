@@ -5,14 +5,11 @@
 // holds the key, asks the NTA for vehicle positions, and gives the map just
 // what it needs.
 //
-// Run it (Node 20.6 or newer):
-//     cd backend/live
-//     npm install
-//     cp .env.example .env      then put your NTA key in .env
-//     npm start
+// Requires Node 20.6 or newer. Started with `npm start` from backend/live after `npm install`;
+// the NTA key is read from .env (a copy of .env.example).
 //
 // GET /api/vehicles?route_id=XYZ  ->  [{ id, lat, lon, speed, timestamp }, ...]
-//   route_id is optional; leave it out to get every vehicle.
+//   route_id is optional; without it every vehicle is returned.
 //
 // GET /api/stop-times?stop_id=ABC[&limit=N] ->  { now, arrivals: [{ routeId, tripId, time, delay }, ...] }
 //   The next buses at one stop, from the NTA trip-updates feed. time is seconds since 1970 and
@@ -55,8 +52,8 @@ const CACHE_MS = 10 * 1000;   // many people refreshing = one request to the NTA
 const NTA_URL = 'https://api.nationaltransport.ie/gtfsr/v2/vehicles';
 const NTA_TRIPS_URL = 'https://api.nationaltransport.ie/gtfsr/v2/TripUpdates';
 
-// Pages allowed to call this server. Add your own address to ALLOWED_ORIGINS
-// (comma separated) if the map is served from somewhere else.
+// Pages allowed to call this server. Other origins can be added through ALLOWED_ORIGINS
+// (comma separated) when the map is served from somewhere else.
 const ALLOWED_ORIGINS = (process.env.ALLOWED_ORIGINS || 'http://localhost,http://127.0.0.1')
     .split(',')
     .map((o) => o.trim());

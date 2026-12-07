@@ -1,11 +1,10 @@
 // Shared bottom navigation bar for logged-in pages.
 //
-// Usage on a page:
-//   1. <link rel="stylesheet" href="../shared/css/navbar.css">
-//   2. <body class="has-bottom-nav" data-nav="map">   (data-nav = this page's tab id)
-//   3. <script src="../shared/js/navbar.js"></script>
+// A page uses it by linking ../shared/css/navbar.css, giving <body> the has-bottom-nav class and a
+// data-nav attribute holding the page's own tab id (<body class="has-bottom-nav" data-nav="map">),
+// and loading ../shared/js/navbar.js.
 //
-// HOW CUSTOMISATION WORKS
+// How customisation works
 // Every possible tab is listed once in TABS. What the person actually sees is a
 // "config": an ordered list of tab ids plus the page to open at start-up/login.
 //
@@ -17,8 +16,8 @@
 // if it differs. Without one, everyone gets DEFAULT_CONFIG. Card and Top Up (REQUIRED) are
 // always in the bar. sanitise() makes sure a bad or out-of-date config can never break the bar.
 //
-// To add a new page to the app: add one entry to TABS (and to NAV_PAGES in nav_settings.php).
-// To change the default bar: edit DEFAULT_CONFIG.
+// A new page is registered with one entry in TABS (and in NAV_PAGES in nav_settings.php).
+// The default bar is set by DEFAULT_CONFIG.
 
 (function () {
     const ICON_ATTRS = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +

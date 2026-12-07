@@ -242,9 +242,9 @@ card.addEventListener('pointermove', (e) => {
 
 card.addEventListener('pointerup', (e) => {
     if (e.pointerType === 'mouse') return;
-    // A tap (no drag) straightens the card. A drag leaves it tilted.
-    // To straighten on release instead, change this to: straighten();
-    if (!dragged) straighten();
+    // Letting go of the card, after a tap or a drag, springs it back to flat.
+    // (dragged stays as it is so the click handler below still ignores a drag.)
+    straighten();
 });
 
 card.addEventListener('pointercancel', straighten);
@@ -304,7 +304,7 @@ function menuItem(label, onClick, danger) {
     return btn;
 }
 
-// To add another action later, add a menuItem(...) to the list below.
+// The drop-down is built from the menuItem(...) entries in the list below.
 function buildCardMenu() {
     cardMenu.innerHTML = '';
 

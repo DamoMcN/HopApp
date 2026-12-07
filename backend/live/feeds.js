@@ -9,7 +9,7 @@ const STOP_SKIPPED = 1;    // StopTimeUpdate.ScheduleRelationship.SKIPPED
 // The NTA feeds often give only a trip id. trip-routes.json (made by build-trip-routes.js from
 // trips.txt) says which route each trip belongs to: { routes: [route_id, ...], trips: { trip_id: index } }
 function routeFor(trip, lookup) {
-    // Prefer our own trip -> route table: its route ids are the ones the map uses. The live feed's
+    // Prefers the project's own trip -> route table: its route ids are the ones the map uses. The live feed's
     // own route id can be in a different style (newer GTFS), so it is only the fallback.
     if (lookup && trip.tripId && lookup.trips[trip.tripId] !== undefined) return lookup.routes[lookup.trips[trip.tripId]];
     return trip.routeId || null;

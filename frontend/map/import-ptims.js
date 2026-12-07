@@ -5,7 +5,7 @@
 //   node import-ptims.js "path/to/ptims folder"      (the unzipped ptims.zip, or its stops.geojson)
 //
 // Only the "ptims" part is replaced. Stops and routes typed by hand in "stops" and "routes" are kept,
-// and they win over PTIMS when the map loads. Run it again whenever a new PTIMS file comes out.
+// and they win over PTIMS when the map loads. It is re-run whenever a new PTIMS file comes out.
 //
 // Rules:
 //  - PTIMS AtcoCode is the same as the stop id in index.json. Stops that aren't on the map are left out.

@@ -3,7 +3,7 @@
 // needs installing or starting.
 //
 //   GET vehicles.php?route_id=XYZ   ->  [{ "id", "lat", "lon", "speed", "timestamp" }, ...]
-//   route_id is optional; leave it out to get every bus.
+//   route_id is optional; without it every bus is returned.
 //
 // The National Transport Authority (NTA) key lives in config.local.php (see config.local.php.example).
 // That file is git-ignored and PHP never sends it to the browser.
@@ -21,7 +21,7 @@ header('Cache-Control: no-store');
 
 // When this file is hosted somewhere other than the site that shows the map (for example on Azure),
 // the browser only allows the map to read it if the map's address is listed here.
-// Set ALLOWED_ORIGINS on the host (comma separated, no trailing slash), for example:
+// ALLOWED_ORIGINS, set on the host (comma separated, no trailing slash), lists them, for example:
 //   http://localhost,http://127.0.0.1
 // On WAMP, where this file is on the same site as the map, nothing is needed.
 $allowedOrigins = array_filter(array_map('trim', explode(',',
@@ -57,8 +57,8 @@ function load_key(): string
 }
 
 // A list of trusted certificate authorities for HTTPS. WAMP's PHP often has none set up, which
-// makes secure requests fail with "unable to get local issuer certificate". We never switch the
-// check off: we find a certificate file, or ask Windows to use its own certificate store.
+// makes secure requests fail with "unable to get local issuer certificate". The check is never switched
+// off: a certificate file is located, or Windows is asked to use its own certificate store.
 function find_ca_bundle(): string
 {
     $candidates = [];
