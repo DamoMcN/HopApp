@@ -7,6 +7,9 @@
 **A Leap Card alternative with a friendlier design, a live bus map and tickets on your phone.**
 Built for our Project Management module at ATU Galway.
 
+**🌍 Live app: [hop-app.freedev.app](https://hop-app.freedev.app/)**<br>
+<sub>Payments are demo only and nothing real is charged. The live site starts with an empty database, so create an account to try the card features.</sub>
+
 ![Status](https://img.shields.io/badge/status-live%20demo-c7aeef?style=flat-square&labelColor=3d2a5c)
 ![PHP](https://img.shields.io/badge/PHP-PDO-777bb4?style=flat-square&logo=php&logoColor=white)
 ![MySQL](https://img.shields.io/badge/MySQL-WAMP%20%2F%20InfinityFree-4479a1?style=flat-square&logo=mysql&logoColor=white)
@@ -15,14 +18,15 @@ Built for our Project Management module at ATU Galway.
 ![Tests](https://img.shields.io/badge/tests-Playwright-2ead33?style=flat-square&logo=playwright&logoColor=white)
 
 [Screens](#-the-screens) ·
-[Quick start](#-quick-start) ·
-[Hosting](#-hosting-on-infinityfree) ·
+[Try it](#-try-it) ·
+[Team](#-team-and-process) ·
 [User flows](#-user-flows) ·
 [How it fits together](#-how-it-fits-together) ·
 [Features](#-features) ·
 [Bus map](#-bus-map-and-live-buses) ·
 [Project structure](#-project-structure) ·
-[Roadmap](#-roadmap)
+[Roadmap](#-roadmap) ·
+[Credits](#-credits)
 
 </div>
 
@@ -30,18 +34,18 @@ Built for our Project Management module at ATU Galway.
 
 ## 📱 The screens
 
-Design previews of the main screens, drawn in the app's own colours. Tap any screen to see how it works in the flows below.
+Screenshots from the live app on a phone-sized screen. Each one is explained in the [user flows](#-user-flows) below.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screens/login.svg" width="230" alt="Log in screen"><br><b>Log in</b><br><sub>Friendly pop-ups for every mistake</sub></td>
-    <td align="center"><img src="docs/screens/card.svg" width="230" alt="Card screen"><br><b>My Card</b><br><sub>Live balance, expiry, recent trips</sub></td>
-    <td align="center"><img src="docs/screens/topup.svg" width="230" alt="Top up screen"><br><b>Top Up</b><br><sub>Circular dial, €5 to €100</sub></td>
+    <td align="center"><img src="docs/screens/LoginSC.png" width="230" alt="Log in screen"><br><b>Log in</b><br><sub>Friendly pop-ups for every mistake</sub></td>
+    <td align="center"><img src="docs/screens/CardSC.png" width="230" alt="My Card screen"><br><b>My Card</b><br><sub>Live balance, expiry, recent trips</sub></td>
+    <td align="center"><img src="docs/screens/TopUpSC.png" width="230" alt="Top up screen"><br><b>Top Up</b><br><sub>Circular dial, €5 to €100</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screens/map-route.svg" width="230" alt="Map route view"><br><b>Route view</b><br><sub>Routes, live buses, your location</sub></td>
-    <td align="center"><img src="docs/screens/map-ticket.svg" width="230" alt="Buy a ticket"><br><b>Buy a ticket</b><br><sub>Pick From and To, choose a bus</sub></td>
-    <td align="center"><img src="docs/screens/location.svg" width="230" alt="Location pop-up"><br><b>My location</b><br><sub>Asked once, off until you say yes</sub></td>
+    <td align="center"><img src="docs/screens/MapSC.png" width="230" alt="Bus map screen"><br><b>Bus map</b><br><sub>Search routes and stops, see live buses</sub></td>
+    <td align="center"><img src="docs/screens/TicketSC.png" width="230" alt="Tickets screen"><br><b>Tickets</b><br><sub>QR codes, Valid and Expired</sub></td>
+    <td align="center"><img src="docs/screens/HelpSC.png" width="230" alt="Help and Support screen"><br><b>Help &amp; Support</b><br><sub>Searchable FAQ and Contact Support</sub></td>
   </tr>
 </table>
 
@@ -66,65 +70,40 @@ Hop's own screens are purple. Bus companies keep their own colours on the map be
 
 ---
 
-## 🚀 Quick start
+## 🚀 Try it
 
-You need **WampServer** (PHP and MySQL) and a browser. Node.js is only needed for the tests and for rebuilding map data.
+**The app is live at [hop-app.freedev.app](https://hop-app.freedev.app/). There is nothing to install.**
 
-<details open>
-<summary><b>1. Put the project in WAMP</b></summary>
+1. **Create an account** on the sign-up page. A card type is recommended from your age and student status.
+2. **Log in** to see your Hop Card, then **top up** with the demo wallet or a demo card.
+3. Open the **map**, pick a route to see live buses, and **buy a ticket** with a QR code.
+
+Good to know:
+
+- Payments are demo only, so nothing real is charged.
+- The live site starts with an empty database, so you need to create an account first.
+- It runs on free hosting, so the first visit can be slow. Live buses can take about a minute to appear the first time, while the free server wakes up.
+
+<details>
+<summary><b>💻 Run your own copy locally (WAMP)</b></summary>
 
 <br>
 
-Clone or copy the repo to `C:\wamp64\www\HopApp`, start WAMP, and open:
+You need **WampServer** (PHP and MySQL) and a browser. Node.js is only needed for the tests and for rebuilding map data.
+
+**1. Put the project in WAMP.** Clone or copy the repo to `C:\wamp64\www\HopApp`, start WAMP, and open:
 
 ```
 http://localhost/HopApp/frontend/auth/index.html
 ```
 
-</details>
+**2. Set up the database.** In phpMyAdmin create a database called `hop_app_db`, then import `database/hop_app_db.sql`.
 
-<details>
-<summary><b>2. Set up the database</b></summary>
+> ⚠️ Do **not** import that file into a database you already use. It drops and recreates tables. To start again from a clean copy, drop the old `hop_app_db` first, then import.
 
-<br>
+**3. Live buses need no setup.** Live positions come from our hosted server, so there is no key to add. Pick one route on the map and buses appear. Details in [Bus map and live buses](#-bus-map-and-live-buses).
 
-**Fresh install:** in phpMyAdmin create a database called `hop_app_db`, then import `database/hop_app_db.sql`.
-
-> ⚠️ Do **not** import that file into a database you already use. It drops and recreates tables.
-
-**Already have a `hop_app_db`?** Run these once in phpMyAdmin (SQL tab), in order, instead of importing:
-
-| # | File | If you skip it |
-| --- | --- | --- |
-| 1 | `database/topup_migration.sql` | Top up and saved cards fail |
-| 2 | `database/card_reports_migration.sql` | **Report lost / stolen** fails |
-| 3 | `database/card_expiry_migration.sql` | **Logging in bounces you straight back to the login page** |
-| 4 | `database/saved_cards_migration.sql` | Saving your own card fails |
-| 5 | `database/recurring_topups_migration.sql` | Recurring top ups fail |
-| 6 | `database/ticket_travel_time_migration.sql` | Buying a ticket fails (no date and time saved) |
-| 7 | `database/ticket_passengers_migration.sql` | Buying a ticket for more than one person fails (run after 6) |
-| 8 | `database/favourites_migration.sql` | Saving favourites says "Favourites aren't available right now" |
-| 9 | `database/nav_settings_migration.sql` | Customise app (bottom bar, start page, appearance) does not save |
-| 10 | `database/stay_logged_in_migration.sql` | **Stay logged in** fails (run after 9) |
-| 11 | `database/user_preferences_migration.sql` | Automatic top-up preferences and the chosen saved card do not save |
-
-Each file starts with a comment saying what it is for. They are safe to run in this order, and a fresh import of `hop_app_db.sql` already includes all of them.
-
-</details>
-
-<details>
-<summary><b>3. Live buses (nothing to set up)</b></summary>
-
-<br>
-
-Live positions come from our hosted server, so there is **no key and no setup** for the team. Pick one route on the map and buses appear. The first request after a quiet spell can be slow while the free server wakes up. Details in [Bus map and live buses](#-bus-map-and-live-buses).
-
-</details>
-
-<details>
-<summary><b>4. Run the tests</b></summary>
-
-<br>
+**4. Run the tests (optional).**
 
 ```bash
 npm install
@@ -132,75 +111,30 @@ npx playwright install     # first time only
 npx playwright test
 ```
 
-These tests fake the PHP replies, so they need no WAMP and run on GitHub Actions.
-
-**Database tests** call the real PHP and MySQL, so WAMP must be running:
-
-```bash
-npm run test:db
-```
-
-They build a separate `hop_app_test` database from `database/hop_app_db.sql`, so your `hop_app_db` data is never touched. While they run, a git-ignored `backend/db_config.local.php` points the PHP at `hop_app_test`; it is deleted when they finish. They are in `tests-db/` and cover sign up, log in and out, top up and card status. If this folder is not at `C:\wamp64\www\...`, set `HOP_APP_URL` (for example `http://localhost/HopApp/HopApp-tests/`); see `tests-db/db.js` for the other settings.
+These tests fake the PHP replies, so they need no WAMP and run on GitHub Actions. There are also database tests (`npm run test:db`) that call the real PHP and MySQL, so WAMP must be running. They use a separate `hop_app_test` database, so your own data is never touched.
 
 </details>
 
 ---
 
-## 🌍 Hosting on InfinityFree
+## 👥 Team and process
 
-The team's live copy runs on InfinityFree's free PHP and MySQL hosting at **https://hop-app.freedev.app/**. The buses come from the separate Render server (see [Bus map and live buses](#-bus-map-and-live-buses)), so nothing from `backend/live` has to run on the host.
+Hop App is a team project for the Project Management module at ATU Galway.
 
-<details open>
-<summary><b>What goes on the host</b></summary>
+**How we work**
 
-<br>
+- Week-long sprints, with tasks tracked in Jira.
+- Each feature is built on its own branch and merged into `main` through a pull request.
+- Playwright tests run on GitHub Actions.
 
-Upload the **`frontend/`**, **`backend/`** and **`database/`** folders into the host's **`htdocs`** folder, side by side. The pages reach the PHP with relative paths (`../../backend/auth/...`), so the two folders must sit next to each other. Leave out `node_modules`, `tests`, `tests-db`, `routes.geojson` and anything with a key or password in it.
+<!-- Teammates: fill in your "What they worked on" cell in the table below. -->
 
-1. **Get the files there.** In InfinityFree's File Manager open `htdocs`, then use **Upload & Unzip** on the project zip (it must be run inside `htdocs`). Or use any FTP client with the host `ftpupload.net`, port 21 and the account's FTP details. The FTP password is the hosting account password, which is not the MySQL password.
-2. **Add a front door.** The app's first page is `frontend/auth/index.html`. Put an `index.html` in `htdocs` that forwards to it, otherwise the bare address shows 403 Forbidden:
-
-   ```html
-   <!DOCTYPE html>
-   <meta http-equiv="refresh" content="0; url=frontend/auth/index.html">
-   ```
-
-3. **Create the database.** In InfinityFree's **MySQL Databases** page create a database, open **phpMyAdmin** for it, and import `database/hop_app_db.sql`. Then delete the `database/` folder from `htdocs`; it is only needed for the import.
-4. **Tell the PHP how to connect.** `backend/db_connect.php` reads an optional `backend/db_config.local.php`. Create it on the server (File Manager, New File). It is git-ignored and never uploaded from the repo:
-
-   ```php
-   <?php
-   return [
-       'host' => 'sqlXXX.infinityfree.com',   // the MySQL host shown on the MySQL Databases page
-       'name' => 'if0_XXXXXXXX_hop_app_db',   // the full database name, with the account prefix
-       'user' => 'if0_XXXXXXXX',
-       'pass' => 'the MySQL password',        // set on the MySQL Databases page, not the hosting password
-   ];
-   ```
-
-5. **Allow the host to use the live bus server.** On Render, set `ALLOWED_ORIGINS` to `https://hop-app.freedev.app,http://localhost,http://127.0.0.1`. Without it the browser blocks the request and the map says "Live bus positions are not available right now". Opening the Render URL directly works either way, so that test does not show the problem.
-
-</details>
-
-<details>
-<summary><b>Updating the live site</b></summary>
-
-<br>
-
-Make the zip from the latest `main` (`frontend/`, `backend/`, `database/`; no secrets, tests or Node files), upload it into `htdocs` with **Upload & Unzip** and overwrite when asked. `backend/db_config.local.php` is not in the zip, so the database settings on the server are kept. If a release adds a migration from the [list above](#-quick-start), run it once in phpMyAdmin. Browsers and phones can hold on to old copies of the CSS and JavaScript, so a hard refresh helps after an update.
-
-</details>
-
-<details>
-<summary><b>Good to know on free hosting</b></summary>
-
-<br>
-
-- Free InfinityFree sites can be slow on the first visit, and the control panel is sometimes down for maintenance. The site itself usually stays up.
-- Location works because the site is on HTTPS. Browsers only allow location, and installing the app to the home screen, on `https://` or `http://localhost`.
-- Only the hosting password reaches FTP. If FTP says "login failed" after the password was changed, set a new one in the control panel and use that.
-
-</details>
+| Team member | Role | What they worked on |
+| --- | --- | --- |
+| **Oleksandra** | Project Owner | |
+| **Diana** | Scrum Master | |
+| **Damon** | DevOps | Hosting: the live site on InfinityFree and the live bus server on Render. The bus map (search, journey planner, live buses, favourites), plus some settings and light and dark mode. |
+| **Min** | Tester | |
 
 ---
 
@@ -226,8 +160,10 @@ flowchart TD
     I --> J{Correct email and password?}
     J -- No --> K[One message for both mistakes]
     K --> I
-    J -- Yes --> L([My Card])
+    J -- Yes --> L([Your start page])
 ```
+
+After logging in you land on your start page. That is **My Card** by default, and you can pick a different one in Settings, Customise app.
 
 </details>
 
@@ -279,20 +215,26 @@ Press the card to open the actions. Frozen, lost and stolen cards show a status 
 
 ```mermaid
 flowchart TD
-    A([Open the map]) --> B{Which tab?}
-    B -- Route view --> C[Choose region and route]
-    C --> D[Route, stops and live buses appear]
-    B -- Buy a ticket --> E[Search for From stop]
-    E --> F[Search for To stop]
-    F --> G[Buses that serve both stops are listed]
-    G --> H[Pick a bus]
-    H --> I[Continue to ticket]
-    I --> J([Tickets page shows your journey])
-    J --> K[Change journey]
-    K --> E
+    A([Open the map]) --> B[Search a place, bus stop or route number]
+    B --> C{What did you pick?}
+    C -- A place or a stop --> D[It becomes your destination]
+    D --> E{Where do you start?}
+    E -- My location is on --> F[From: your location]
+    E -- It is off --> G[Search for a start, use my location or drop a pin]
+    F --> H[Ways to get there: next bus, walk and ride time, quickest first]
+    G --> H
+    H --> I[Pick a bus]
+    C -- A route --> J[Route, stops and live buses appear]
+    J --> K[Choose the From and To stops on that route]
+    I --> L[Get a ticket for this journey]
+    I --> P([Or just head to the stop and catch it, with live times on the map])
+    K --> L
+    L --> M([Tickets page opens with your journey])
+    M --> N[Pick date, time and passengers, pay from the card balance]
+    N --> O([Ticket with QR code in My tickets])
 ```
 
-The chosen journey is handed to the Tickets page and is checked again there before it is shown. There you pick a date, time and number of passengers, pay from the Hop Card balance, and the ticket appears in My tickets with a QR code.
+The chosen journey is handed to the Tickets page and is checked again there before it is shown. There you pick a date, time and number of passengers, pay from the Hop Card balance, and the ticket appears in My tickets with a QR code. You can also start on the Tickets page: **Buy a ticket** lets you pick a route and its stops directly, and **Plan a journey** there opens the map. Tapping any stop on the map shows the buses that stop there, with next arrivals and delays.
 
 </details>
 
@@ -304,7 +246,7 @@ flowchart TD
     A([First time the map opens]) --> B[Pop-up: Show your location?]
     B -- Not now --> C[Off. Switch stays available]
     B -- Turn on --> D[Browser asks permission]
-    D -- Allowed --> E[Blue dot, Stops near you, Use my nearest stop]
+    D -- Allowed --> E[Blue dot, Stops near you, and your location as the start of a journey]
     D -- Blocked --> F[Switch and locate button grey out and say why]
     C --> G[Switch on at any time]
     G --> D
@@ -328,7 +270,8 @@ flowchart LR
         UI[HTML, CSS and JavaScript pages]
         MAP[Leaflet map]
     end
-    subgraph Server[WAMP locally, InfinityFree when hosted]
+    subgraph Host["InfinityFree: hop-app.freedev.app (WAMP when run locally)"]
+        FILES[Pages and images in frontend]
         PHP[PHP endpoints in backend/auth]
         DB[(MySQL hop_app_db)]
     end
@@ -337,6 +280,7 @@ flowchart LR
     end
     NTA[(Transport API: GTFS-Realtime)]
 
+    UI -- loads pages from --> FILES
     UI -- JSON over fetch --> PHP
     PHP -- PDO --> DB
     MAP -- every 30 s --> LIVE
@@ -364,7 +308,7 @@ flowchart LR
 | ✅ | Top up with a circular dial, saved demo cards, demo wallet | `frontend/topup/` |
 | ✅ | Save your own card (brand, last 4 and expiry only) | `frontend/topup/`, `backend/auth/topup.php` |
 | ✅ | Recurring top ups (weekly, fortnightly, monthly) and automatic top-up when the balance is low | `frontend/recurring/`, `frontend/setting/automatic-topup.js`, `backend/auth/recurring.php` |
-| ✅ | Bus map with region and route picker | `frontend/map/` |
+| ✅ | Bus map with one search bar for places, stops and routes | `frontend/map/` |
 | ✅ | Journey planner: From and To, which buses go there, waiting time and delays | `frontend/map/`, `journey.js` |
 | ✅ | Live bus positions | `backend/live/` (hosted on Render) |
 | ✅ | Tap a stop: buses that stop there, next arrivals and delays | `frontend/map/`, `backend/live/` |
@@ -446,9 +390,6 @@ Keys are the stop id and route id from `index.json`. A stop card shows its stop 
 Live positions come from a small Node server hosted free on Render at `https://hopapp.onrender.com/api/vehicles`. The same server answers `/api/stop-times?stop_id=…` with the next buses and delays at one stop, read from the transport API's trip-updates feed. The PHP copy on WAMP does not have stop times. It holds the transport API key so nobody else needs one. `map.js` points at it through `HOSTED_LIVE_URL`. Pick one route and buses appear, refreshing every 30 seconds.
 
 - **It sleeps.** Render's free tier sleeps after about 15 minutes idle. The first request afterwards can take around a minute, so the map may say "Live bus positions are not available right now". Wait a minute and pick the route again.
-- **Render settings.** Root directory `backend/live`, build command `npm install`, start command `node server.js`, Free plan. Environment variables: `NTA_API_KEY` (your National Transport Authority key) and `ALLOWED_ORIGINS`, a comma-separated list of every site allowed to call it. It must include the hosted site, for example `https://hop-app.freedev.app,http://localhost,http://127.0.0.1`. Without the hosted site in the list the map works on WAMP but live buses fail on the host.
-- **Branch.** Render deploys from a chosen branch. Keep it on `main` in Settings, Build & Deploy.
-- **Checking it.** Opening `https://hopapp.onrender.com/api/vehicles` in a browser should show a list of buses. If that works but the map on the host still fails, it is the `ALLOWED_ORIGINS` setting; the browser's Console (F12) says "blocked by CORS policy".
 - **🔒 Never commit or paste the API key.** It only goes in Render's environment variables, or in a git-ignored `.env` or `backend/live/config.local.php` for local use.
 
 </details>
@@ -473,7 +414,7 @@ The first time the map opens it asks whether to show your location. After that:
 
 - The **My location** switch in the map sheet, and the **My location** switch in Settings, turn it on or off at any time. The choice is saved on that device only.
 - A round **locate button** under the zoom buttons recentres on you.
-- When on you get a **blue dot**, a **Stops near you** list (Route view) and a **Use my nearest stop** button (Buy a ticket).
+- When on you get a **blue dot**, a **Stops near you** list, and your location is used as the starting point when you search for a journey. When it is off, the journey panel asks where you are starting from, with **Use my location** and **Drop a pin on the map** as options.
 - If the browser blocks location, the switch and button grey out and say why.
 - Browsers only allow location on `https://` or `http://localhost`, so it will not work over a plain `http://` address on your network.
 
@@ -568,8 +509,16 @@ HopApp/
 - [x] Hosted on InfinityFree with live buses from Render, installable on iPhone and Android
 - [ ] Password reset
 - [ ] Replacement cards in the app (the FAQ points to Contact Support for now)
-- [ ] Regenerate the transport API key and keep it only in Render's environment variables
 - [ ] Real payments (the demo mode in `topup.php` is the single place to swap in a provider)
+
+---
+
+## 🙏 Credits
+
+- **Bus routes, timetables and live positions:** open data from the National Transport Authority (NTA) and Transport for Ireland (GTFS and GTFS-Realtime). The wheelchair accessibility data comes from the NTA's PTIMS survey, licensed CC BY 4.0.
+- **Map tiles:** © Esri, DeLorme, NAVTEQ (Light Gray Canvas base map).
+- **Place search:** Photon, built on © OpenStreetMap contributors.
+- **Map library:** Leaflet.
 
 ---
 
