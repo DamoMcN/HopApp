@@ -57,7 +57,13 @@ hop_set_session($foundUser);
 try {
     $stay = $pdo->prepare('SELECT stay_logged_in FROM settings WHERE user_id = ?');
     $stay->execute([$foundUser['user_id']]);
-    if ((int) $stay->fetchColumn() === 1) hop_issue_stay_token($pdo, (int) $foundUser['user_id']);
+    $stayValue = $stay->fetchColumn();
+    $stay->closeCursor();
+    error_log('[HopApp login] DEBUG stay_logged_in=' . var_export($stayValue, true) . ' user_id=' . $foundUser['user_id']);   // temporary: CI diagnosis
+    if ((int) $stayValue === 1) {
+        hop_issue_stay_token($pdo, (int) $foundUser['user_id']);
+        error_log('[HopApp login] DEBUG stay token issued');   // temporary: CI diagnosis
+    }
 } catch (Throwable $e) {
     error_log('[HopApp login] Stay logged in: ' . $e->getMessage());   // logging in still works without it
 }
