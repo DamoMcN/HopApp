@@ -2168,6 +2168,8 @@ async function toggleFavourite(type, id, label) {
     }
 
     const adding = !isFavourite(type, id);
+    // Removing asks first: the star is easy to tap by accident
+    if (!adding && !(await confirmRemoveFavourite(label))) return;
     try {
         const response = await fetch(FAV_URL, {
             method: 'POST',
@@ -2191,6 +2193,35 @@ async function toggleFavourite(type, id, label) {
     }
     renderFavourites();
     showToast(adding ? label + ' saved to favourites' : label + ' removed from favourites');
+}
+
+// "Remove from favourites?" pop-up. Resolves true only if Remove is pressed;
+// Keep it, Escape or tapping outside the box all keep the favourite.
+function confirmRemoveFavourite(label) {
+    const dialog = $('fav-remove-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') {
+        return Promise.resolve(window.confirm('Remove ' + label + ' from your favourites?'));
+    }
+    $('fav-remove-text').textContent = label + ' will be taken off your favourites list. You can save it again with the star.';
+    return new Promise((resolve) => {
+        const finish = (answer) => {
+            $('fav-remove-yes').removeEventListener('click', onYes);
+            $('fav-remove-no').removeEventListener('click', onNo);
+            dialog.removeEventListener('close', onClose);
+            dialog.removeEventListener('click', onBackdrop);
+            if (dialog.open) dialog.close();
+            resolve(answer);
+        };
+        const onYes = () => finish(true);
+        const onNo = () => finish(false);
+        const onClose = () => finish(false);   // Escape
+        const onBackdrop = (event) => { if (event.target === dialog) finish(false); };
+        $('fav-remove-yes').addEventListener('click', onYes);
+        $('fav-remove-no').addEventListener('click', onNo);
+        dialog.addEventListener('close', onClose);
+        dialog.addEventListener('click', onBackdrop);
+        dialog.showModal();
+    });
 }
 
 // A star (or the stop popup's Save stop button) that always shows the current saved state

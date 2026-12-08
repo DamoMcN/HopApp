@@ -125,18 +125,19 @@
             <input type="password" id="confirm-password" name="confirm_password" required placeholder="Confirm your password">
         </div>
 
-        <div class="form-group" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
-            <input type="checkbox" id="is-student" name="is-student" style="width: auto; padding: 0;">
-            <label for="is-student" style="margin: 0; cursor: pointer;">Are you a student?</label>
-        </div>
+        <!-- Big tick boxes: the whole row can be tapped (styles: .check-row in auth.css) -->
+        <label class="check-row" for="is-student">
+            <input type="checkbox" id="is-student" name="is-student">
+            <span class="check-text">Are you a student?</span>
+        </label>
 
-        <div class="form-group" style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 1.5rem;">
-            <input type="checkbox" id="stay-logged-in" name="stay_logged_in" aria-describedby="stay-logged-in-help" style="width: auto; padding: 0; margin-top: 0.2rem;">
-            <label for="stay-logged-in" style="margin: 0; cursor: pointer;">
+        <label class="check-row" for="stay-logged-in">
+            <input type="checkbox" id="stay-logged-in" name="stay_logged_in" aria-describedby="stay-logged-in-help">
+            <span class="check-text">
                 Stay logged in
-                <small id="stay-logged-in-help" style="display: block; font-weight: 400;">Stay logged in for 30 days on the devices you log in on. Only use this on your own phone or computer. You can change it later in Settings.</small>
-            </label>
-        </div>
+                <small id="stay-logged-in-help">Stay logged in for 30 days on the devices you log in on. Only use this on your own phone or computer. You can change it later in Settings.</small>
+            </span>
+        </label>
 
         <button type="submit" class="submit-btn">Create Account</button>
 
