@@ -502,3 +502,17 @@ dialog.notice p {
 :root[data-theme="dark"] .check-row:has(input:checked) {
     border-color: var(--secondary-color);
 }
+
+/* Date of Birth: on iPhone an empty date box shrinks and gets its own minimum width,
+   so keep it the same height as the other boxes and inside the card */
+.form-group input[type="date"] {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 3.25rem;
+    text-align: left;
+}
+
+.form-group input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+}
