@@ -71,11 +71,25 @@ fieldset.panel legend {
 
 .date-input {
     clear: both;
+    display: block;
     width: 100%;
+    min-width: 0;            /* iPhone Safari gives date boxes their own minimum width, which pushed it past the panel */
+    max-width: 100%;
+    min-height: 3.1rem;      /* without the built-in look the empty box would shrink on iPhone */
     padding: 0.9rem 1rem;
     border: 1px solid #ced6e0;
     border-radius: 12px;
     font-size: 1rem;
+    color: var(--text-main);
+    background-color: #ffffff;
+    -webkit-appearance: none;   /* drop iPhone's centred grey date box so it looks like the other fields */
+    appearance: none;
+}
+
+/* iPhone centres the date text; keep it on the left like the other fields */
+.date-input::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
 }
 
 .hint {

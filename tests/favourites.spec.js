@@ -124,6 +124,7 @@ test('A star on a search result saves the route without opening it', async ({ pa
   await expect(page.locator('#search-results')).toBeVisible();
 
   await star.click();                                          // and again to remove it
+  await page.getByRole('button', { name: 'Remove', exact: true }).click();   // confirm
   await expect(star).toHaveAttribute('aria-pressed', 'false');
   expect(state.posts[1]).toMatchObject({ action: 'remove', type: 'route', item_id: id });
 });
@@ -151,9 +152,48 @@ test('Removing a route with its star in the card takes it off the list', async (
   await page.locator('#route-clear').click();
 
   await page.locator('#fav-routes .fav-star').click();
+  await page.getByRole('button', { name: 'Remove', exact: true }).click();   // confirm
   await expect(page.locator('#fav-routes .fav-row')).toHaveCount(0);
   await expect(page.locator('#fav-note')).toBeVisible();
   expect(state.posts[1]).toMatchObject({ action: 'remove', type: 'route' });
+});
+
+test('Removing a favourite asks first, and Keep it leaves it saved', async ({ page }) => {
+  const state = await openMap(page);
+  (await searchRoute(page)).click();
+  await page.locator('#route-fav-slot .fav-star').click();
+  await page.locator('#route-clear').click();
+
+  await page.locator('#fav-routes .fav-star').click();
+  const dialog = page.getByRole('dialog', { name: 'Remove from favourites?' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText('401');
+  await expect(dialog.getByRole('button', { name: 'Keep it' })).toBeFocused();   // the safe choice is the default
+
+  await dialog.getByRole('button', { name: 'Keep it' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('#fav-routes .fav-row')).toHaveCount(1);
+  expect(state.posts).toHaveLength(1);                         // nothing was removed
+});
+
+test('Escape also keeps the favourite', async ({ page }) => {
+  const state = await openMap(page);
+  (await searchRoute(page)).click();
+  const star = page.locator('#route-fav-slot .fav-star');
+  await star.click();
+  await star.click();
+  await expect(page.getByRole('dialog', { name: 'Remove from favourites?' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(star).toHaveAttribute('aria-pressed', 'true');
+  expect(state.posts).toHaveLength(1);
+});
+
+test('Saving a favourite does not ask anything', async ({ page }) => {
+  await openMap(page);
+  (await searchRoute(page)).click();
+  await page.locator('#route-fav-slot .fav-star').click();
+  await expect(page.locator('#route-fav-slot .fav-star')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#fav-remove-dialog')).toBeHidden();
 });
 
 test('A stop card has a Save stop button, and saved stops are listed under the routes', async ({ page }) => {

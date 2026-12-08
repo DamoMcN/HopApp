@@ -1041,6 +1041,26 @@ dialog.loc-dialog::backdrop {
     margin-top: 1.1rem;
 }
 
+/* Remove button in the "Remove from favourites?" pop-up */
+.fav-remove-yes {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 14px;
+    background: var(--negative);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fav-remove-yes:focus-visible {
+    outline: 3px solid var(--card-ink);
+    outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .fav-remove-yes { color: #2a0f0b; }
+
 .loc-skip {
     padding: 0.7rem;
     font: inherit;
