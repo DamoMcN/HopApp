@@ -12,3 +12,9 @@ frontend/map/data/routes.sample.geojson
 backend/live/config.local.php
 backend/db_config.local.php
 backend/live/live-error.log
+
+# Upload bundles for the host
+*.zip
+
+# Host DB settings, bundled into the upload zip only
+db_config.host.php

@@ -31,8 +31,10 @@ async function signup(request, overrides) {
   return { form, body: await res.json() };
 }
 
-async function login(request, email, password = PASSWORD) {
-  const res = await request.post('backend/auth/login.php', { form: { user_email: email, user_password: password } });
+// stay: true ticks the "Keep me logged in" box on the login form
+async function login(request, email, password = PASSWORD, { stay = false } = {}) {
+  const form = { user_email: email, user_password: password, ...(stay ? { stay_logged_in: 'on' } : {}) };
+  const res = await request.post('backend/auth/login.php', { form });
   return res.json();
 }
 
