@@ -107,3 +107,42 @@ test('Login page links to sign up and Help & Support', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Sign up here' })).toHaveAttribute('href', 'signup.html');
   await expect(page.locator('.global-help-btn')).toHaveAttribute('href', '../support/support.html');
 });
+
+test('Show / Hide reveals the password and hides it again', async ({ page }) => {
+  await page.goto('/frontend/auth/index.html');
+  const password = page.locator('#login-password');
+  await password.fill('Secret123!');
+  await expect(password).toHaveAttribute('type', 'password');
+
+  await page.getByRole('button', { name: 'Show password' }).click();
+  await expect(password).toHaveAttribute('type', 'text');
+  const hide = page.getByRole('button', { name: 'Hide password' });
+  await expect(hide).toHaveAttribute('aria-pressed', 'true');
+
+  await hide.click();
+  await expect(password).toHaveAttribute('type', 'password');
+  await expect(password).toHaveValue('Secret123!');
+});
+
+test('"Keep me logged in" is sent only when ticked, and is remembered on this device', async ({ page }) => {
+  const sent = await fakeLogin(page, route => route.fulfill({ json: { success: false, code: 'bad_credentials' } }));
+  await page.goto('/frontend/auth/index.html');
+  const keep = page.getByLabel('Keep me logged in');
+  await expect(keep).not.toBeChecked();
+
+  await page.fill('#login-email', 'test@example.com');
+  await page.fill('#login-password', 'Secret123!');
+  await page.getByRole('button', { name: 'Log In' }).click();
+  await expect.poll(() => sent.length).toBe(1);
+  expect(sent[0]).not.toContain('stay_logged_in');
+  await page.getByRole('button', { name: 'OK' }).click();
+
+  await keep.check();
+  await page.fill('#login-password', 'Secret123!');
+  await page.getByRole('button', { name: 'Log In' }).click();
+  await expect.poll(() => sent.length).toBe(2);
+  expect(sent[1]).toContain('name="stay_logged_in"');
+
+  await page.reload();
+  await expect(page.getByLabel('Keep me logged in')).toBeChecked();
+});

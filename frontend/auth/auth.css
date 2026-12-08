@@ -10,10 +10,86 @@
 
 .meta-links {
     display: flex;
-    justify-content: flex-end; 
+    justify-content: flex-end;
     align-items: center;
     margin-bottom: 1.5rem;
     font-size: 0.95rem;
+}
+
+/* Login page: "Keep me logged in" tickbox, under "Forgot your password?" */
+#login-form .meta-links {
+    margin-bottom: 1rem;
+}
+
+.keep-logged-in-row {
+    margin-bottom: 1.5rem;
+}
+
+.keep-logged-in {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.keep-logged-in input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+}
+
+/* Show / Hide button inside the password box */
+.password-wrap {
+    position: relative;
+}
+
+.form-group .password-wrap input {
+    padding-right: 3rem;
+}
+
+.show-password-btn {
+    position: absolute;
+    top: 50%;
+    right: 0.4rem;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.show-password-btn svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Open eye while the password is hidden; crossed-out eye while it is showing */
+.show-password-btn .icon-eye-off,
+.show-password-btn[aria-pressed="true"] .icon-eye { display: none; }
+.show-password-btn[aria-pressed="true"] .icon-eye-off { display: block; }
+
+.show-password-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.show-password-btn:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 1px;
 }
 
 .meta-links a {

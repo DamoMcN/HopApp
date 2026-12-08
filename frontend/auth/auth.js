@@ -486,6 +486,27 @@ async function handleLogin(event) {
     button.innerText = 'Log In';
 }
 
+// Eye button in the password box: swaps the box between dots and plain text (auth.css swaps the eye icon)
+function togglePasswordVisibility(button) {
+    const input = document.getElementById(button.getAttribute('aria-controls'));
+    if (!input) return;
+    const showing = input.type === 'password';
+    input.type = showing ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(showing));
+    button.setAttribute('aria-label', showing ? 'Hide password' : 'Show password');
+    input.focus();
+}
+
+// "Keep me logged in" starts ticked if it was ticked the last time someone logged in on this device
+document.addEventListener('DOMContentLoaded', () => {
+    const keep = document.getElementById('keep-logged-in');
+    if (!keep) return;
+    try {
+        keep.checked = localStorage.getItem('hop.keepLoggedIn') === '1';
+        keep.addEventListener('change', () => localStorage.setItem('hop.keepLoggedIn', keep.checked ? '1' : '0'));
+    } catch (error) { /* storage blocked: the box just starts unticked */ }
+});
+
 // "Forgot your password?" isn't built yet, so a notice says so instead of showing a developer alert
 function forgotPassword(event) {
     event.preventDefault();

@@ -28,11 +28,24 @@
         </div>
         <div class="form-group" style="margin-bottom: 0.5rem;">
             <label for="login-password">Password</label>
-            <input type="password" id="login-password" name="user_password" required placeholder="Enter your password">
+            <div class="password-wrap">
+                <input type="password" id="login-password" name="user_password" required placeholder="Enter your password" autocomplete="current-password">
+                <button type="button" class="show-password-btn" aria-controls="login-password" aria-pressed="false" aria-label="Show password" onclick="togglePasswordVisibility(this)">
+                    <svg class="icon-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="icon-eye-off" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.9 5.2A10.6 10.6 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-2.9 3.9M6.6 6.6C3.7 8.5 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>
+                </button>
+            </div>
         </div>
-        
+
         <div class="meta-links">
             <a href="#" onclick="forgotPassword(event)">Forgot your password?</a>
+        </div>
+
+        <div class="keep-logged-in-row">
+            <label class="keep-logged-in" for="keep-logged-in">
+                <input type="checkbox" id="keep-logged-in" name="stay_logged_in" value="1">
+                Keep me logged in
+            </label>
         </div>
         
         <button type="submit" class="submit-btn">Log In</button>

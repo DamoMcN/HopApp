@@ -117,7 +117,7 @@ test('Turning it off ends the saved login on every device', async ({ request, pl
   await stayApi(request, true);
   const phone = await playwright.request.newContext({ baseURL });
   try {
-    expect((await login(phone, email)).success).toBe(true);   // the saved choice applies to every login
+    expect((await login(phone, email, undefined, { stay: true })).success).toBe(true);   // ticking the box on this device saves a login there too
     expect(tokenCount(userId)).toBe(2);
     const phoneCookie = await stayCookie(phone);
 
@@ -136,15 +136,46 @@ test('Turning it off ends the saved login on every device', async ({ request, pl
   }
 });
 
-test('Ticking Stay logged in when signing up is used the next time they log in', async ({ request }) => {
+test('Ticking Stay logged in when signing up turns the option on, but each login still needs the box ticked', async ({ request }) => {
   const { form, body } = await signup(request, { stay_logged_in: 'on' });
   expect(body.success).toBe(true);
   const userId = Number(one(`SELECT user_id FROM users WHERE email = ${q(form.user_email)}`)[0]);
   expect(Number(one(`SELECT stay_logged_in FROM settings WHERE user_id = ${userId}`)[0])).toBe(1);
 
-  expect((await login(request, form.user_email)).success).toBe(true);
+  expect((await login(request, form.user_email)).success).toBe(true);   // box not ticked: nothing saved on this browser
+  expect(await stayCookie(request)).toBeUndefined();
+  expect(tokenCount(userId)).toBe(0);
+
+  expect((await login(request, form.user_email, undefined, { stay: true })).success).toBe(true);
   expect(await stayCookie(request)).toBeTruthy();
   expect(tokenCount(userId)).toBe(1);
+});
+
+test('Ticking Keep me logged in at login saves the login and turns the option on', async ({ request }) => {
+  const { form, body } = await signup(request);
+  expect(body.success).toBe(true);
+  const userId = Number(one(`SELECT user_id FROM users WHERE email = ${q(form.user_email)}`)[0]);
+
+  expect((await login(request, form.user_email, undefined, { stay: true })).success).toBe(true);
+  expect(Number(one(`SELECT stay_logged_in FROM settings WHERE user_id = ${userId}`)[0])).toBe(1);
+  expect(await stayCookie(request)).toBeTruthy();
+  expect(tokenCount(userId)).toBe(1);
+});
+
+test('Logging in without the box ticked ends the saved login on this browser only', async ({ request, playwright, baseURL }) => {
+  const { email, userId } = await newUser(request);
+  await stayApi(request, true);
+  const phone = await playwright.request.newContext({ baseURL });
+  try {
+    await login(phone, email, undefined, { stay: true });
+    expect(tokenCount(userId)).toBe(2);
+
+    expect((await login(request, email)).success).toBe(true);   // this browser logs in again with the box unticked
+    expect(await stayCookie(request)).toBeUndefined();
+    expect(tokenCount(userId)).toBe(1);                          // the phone keeps its saved login
+  } finally {
+    await phone.dispose();
+  }
 });
 
 test('Not ticking it at sign-up saves nothing', async ({ request }) => {
@@ -159,7 +190,7 @@ test('Changing the password logs other devices out, and keeps this one', async (
   await stayApi(request, true);
   const phone = await playwright.request.newContext({ baseURL });
   try {
-    await login(phone, email);
+    await login(phone, email, undefined, { stay: true });
     const phoneCookie = await stayCookie(phone);
 
     const NEW = 'Another-Pass456!';

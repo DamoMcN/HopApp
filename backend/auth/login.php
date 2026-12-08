@@ -1,5 +1,5 @@
 <?php
-// Logs a user in from the login form (POST user_email and user_password) and starts their session.
+// Logs a user in from the login form (POST user_email, user_password and, if ticked, stay_logged_in) and starts their session.
 // Replies { success, message, code }.
 session_start();
 header('Content-Type: application/json');
@@ -53,16 +53,17 @@ if (!$foundUser || !password_verify($password, $foundUser['password_hash'])) {
 session_regenerate_id(true);
 hop_set_session($foundUser);
 
-// Stay logged in: if this account chose it (at sign-up or in Settings), keep this browser logged in for 30 days
+// Stay logged in: keep this browser logged in for 30 days when the "Keep me logged in" box was ticked.
+// Ticking it also turns the option on for the account, so Settings shows it as on.
+// Leaving it unticked means this browser forgets the login when the session ends (other devices are not affected).
 try {
-    $stay = $pdo->prepare('SELECT stay_logged_in FROM settings WHERE user_id = ?');
-    $stay->execute([$foundUser['user_id']]);
-    $stayValue = $stay->fetchColumn();
-    $stay->closeCursor();
-    error_log('[HopApp login] DEBUG stay_logged_in=' . var_export($stayValue, true) . ' user_id=' . $foundUser['user_id']);   // temporary: CI diagnosis
-    if ((int) $stayValue === 1) {
-        hop_issue_stay_token($pdo, (int) $foundUser['user_id']);
-        error_log('[HopApp login] DEBUG stay token issued');   // temporary: CI diagnosis
+    $userId = (int) $foundUser['user_id'];
+    if (isset($_POST['stay_logged_in'])) {
+        $pdo->prepare('INSERT INTO settings (user_id, stay_logged_in) VALUES (?, 1) ON DUPLICATE KEY UPDATE stay_logged_in = 1')
+            ->execute([$userId]);
+        hop_issue_stay_token($pdo, $userId);
+    } else {
+        hop_forget_stay_token($pdo);   // an older saved login on this browser ends too
     }
 } catch (Throwable $e) {
     error_log('[HopApp login] Stay logged in: ' . $e->getMessage());   // logging in still works without it
