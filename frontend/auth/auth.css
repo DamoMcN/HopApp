@@ -426,11 +426,7 @@ dialog.notice p {
     display: flex;
     align-items: flex-start;
     gap: 0.75rem;
-    margin-bottom: 1rem;
-    padding: 0.75rem;
-    border-radius: 12px;
-    background: var(--background-color);
-    border: 1px solid #ced6e0;
+    margin-bottom: 1.1rem;
     cursor: pointer;
 }
 
@@ -438,12 +434,12 @@ dialog.notice p {
     -webkit-appearance: none;
     appearance: none;
     flex-shrink: 0;
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
     margin: 0;
     border: 2px solid var(--text-muted);
-    border-radius: 7px;
-    background: var(--background-color) center / 16px no-repeat;
+    border-radius: 6px;
+    background: var(--background-color) center / 14px no-repeat;
     cursor: pointer;
     transition: background-color 0.15s, border-color 0.15s;
 }
@@ -459,34 +455,24 @@ dialog.notice p {
     outline-offset: 2px;
 }
 
-.check-row:has(input:checked) {
-    border-color: var(--card-ink);
-}
-
 .check-text {
-    padding-top: 0.15rem;
     color: var(--text-main);
     font-weight: 600;
     font-size: 0.95rem;
-    line-height: 1.35;
+    line-height: 22px;
 }
 
 .check-text small {
     display: block;
-    margin-top: 0.25rem;
+    margin-top: 0.15rem;
     font-weight: 400;
     font-size: 0.82rem;
+    line-height: 1.4;
     color: var(--text-muted);
 }
 
-.check-row + .submit-btn,
 .check-row:last-of-type {
     margin-bottom: 1.5rem;
-}
-
-:root[data-theme="dark"] .check-row {
-    background: var(--dark-panel);
-    border-color: var(--dark-line);
 }
 
 :root[data-theme="dark"] .check-row input[type="checkbox"] {
@@ -497,10 +483,6 @@ dialog.notice p {
 :root[data-theme="dark"] .check-row input[type="checkbox"]:checked {
     border-color: var(--primary-color);
     background-color: var(--primary-color);
-}
-
-:root[data-theme="dark"] .check-row:has(input:checked) {
-    border-color: var(--secondary-color);
 }
 
 /* Date of Birth: on iPhone an empty date box shrinks and gets its own minimum width,

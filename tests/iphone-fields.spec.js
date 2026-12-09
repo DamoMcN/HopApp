@@ -22,8 +22,8 @@ test('The sign-up tick boxes are big, and tapping the text ticks them', async ({
   await page.goto('/frontend/auth/signup.html');
   for (const id of ['#is-student', '#stay-logged-in']) {
     const box = await page.locator(id).boundingBox();
-    expect(box.width, id).toBeGreaterThanOrEqual(24);
-    expect(box.height, id).toBeGreaterThanOrEqual(24);
+    expect(box.width, id).toBeGreaterThanOrEqual(22);
+    expect(box.height, id).toBeGreaterThanOrEqual(22);
   }
   await page.locator('.check-row', { hasText: 'Stay logged in' }).locator('.check-text').click();
   await expect(page.locator('#stay-logged-in')).toBeChecked();
