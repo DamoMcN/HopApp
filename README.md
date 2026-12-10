@@ -132,10 +132,9 @@ Hop App is a team project for the Project Management module at ATU Galway.
 | Team member | Role | What they worked on |
 | --- | --- | --- |
 | **Oleksandra** | Project Owner | Built card expiry, saved payment cards, ticket payment with the Hop Card balance, FAQ and Contact Support, and search in Settings. |
-| **Diana** | Scrum Master | |
+| **Diana** | Scrum Master | Ran the sprints, stand-ups and Jira board, and kept the OneNote records. Built freezing and blocking the card, fast top-up, connecting log in and sign up to the database, recurring top-ups, saving favourite stops and routes, ticket date and time with a QR code for each ticket, and grouping stops with the same name. Also tried out push notifications with Expo Go and fixed the layout on iPhone. |
 | **Damon** | DevOps | Hosting: the live site on InfinityFree and the live bus server on Render. The bus map (search, journey planner, live buses, favourites), plus some settings and light and dark mode. |
-| **Min** | Tester | |
-
+| **Min** | Tester | | Set up automated testing with Playwright for the project, and wrote and fixed the test cases for pages and databases. Also reviewed and merged pull requests, contributed in setting page, auto-payment when balance low, accessibility routes, bus alerts, login page fixes. |
 ---
 
 ## 🧭 User flows
